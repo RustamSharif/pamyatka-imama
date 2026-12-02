@@ -1,11 +1,11 @@
-const CACHE_NAME = 'imam-guide-v4.1';
+const CACHE_NAME = 'imam-guide-v5.0';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json',
-  './icon-512.png',
   './style.css',
-  './app.js'
+  './app.js',
+  './qr.html',
+  './manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -26,6 +26,12 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request)
+      .then((response) => {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
