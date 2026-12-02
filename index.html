@@ -4,284 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Памятка Имама (Ханафи)</title>
-<style>
-  :root {
-    --bg: #f4f6f4;
-    --card: #ffffff;
-    --primary: #1b5e20;
-    --primary-dark: #003300;
-    --primary-light: #e8f5e9;
-    --accent: #b8860b;
-    --text: #1c241c;
-    --muted: #526052;
-    --border: #d5e0d5;
-    --warn-bg: #fff8e1;
-    --warn-border: #ffb300;
-    --base-font: 18px;
-  }
-  body.dark-mode {
-    --bg: #121712;
-    --card: #1c241c;
-    --primary: #4caf50;
-    --primary-dark: #2e7d32;
-    --primary-light: #1e3320;
-    --accent: #ffd54f;
-    --text: #e8f0e8;
-    --muted: #a0b0a0;
-    --border: #2e3b2e;
-    --warn-bg: #2c2410;
-    --warn-border: #ffb300;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--bg);
-    color: var(--text);
-    font-size: var(--base-font);
-    line-height: 1.6;
-    padding-bottom: 40px;
-    transition: background-color 0.2s, color 0.2s;
-  }
-  header {
-    background-color: var(--primary);
-    color: #ffffff;
-    padding: 10px 16px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .header-title {
-    font-weight: 700;
-    font-size: 1.1em;
-    cursor: pointer;
-    flex: 1 1 auto;
-  }
-  .controls {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .btn-ctrl {
-    background: rgba(255,255,255,0.2);
-    border: 1px solid rgba(255,255,255,0.4);
-    color: #fff;
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-size: 0.9em;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .btn-ctrl.active-lang {
-    background: #fff;
-    color: var(--primary);
-    border-color: #fff;
-  }
-  .container {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 16px;
-  }
-  .menu-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 14px;
-    margin-top: 10px;
-  }
-  .menu-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-left: 6px solid var(--primary);
-    border-radius: 10px;
-    padding: 18px;
-    cursor: pointer;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
-    transition: transform 0.1s;
-  }
-  .menu-card:active { transform: scale(0.98); }
-  .menu-card h2 {
-    font-size: 1.2em;
-    color: var(--primary);
-    margin-bottom: 4px;
-  }
-  .menu-card p {
-    font-size: 0.9em;
-    color: var(--muted);
-  }
-    .badge {
-    display: none;
-  }
-  .badge.soon {
-    background: var(--warn-bg);
-    color: #b27b00;
-  }
-  .section-view { display: none; }
-  .section-view.active { display: block; }
-  .nav-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border);
-    gap: 8px;
-  }
-  .btn-back {
-    background: var(--primary);
-    color: #fff;
-    border: none;
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: 0.95em;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .btn-small {
-    background: var(--primary-light);
-    color: var(--primary);
-    border: 1px solid var(--border);
-    padding: 6px 12px;
-    border-radius: 8px;
-    font-size: 0.85em;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px;
-    margin-bottom: 16px;
-  }
-  .card h3 {
-    color: var(--primary);
-    margin-bottom: 12px;
-    font-size: 1.15em;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 6px;
-  }
-  .arabic {
-    font-family: "Amiri", "Traditional Arabic", "Scheherazade New", serif;
-    font-size: 1.55em;
-    line-height: 1.9;
-    direction: rtl;
-    text-align: right;
-    background: var(--primary-light);
-    padding: 14px 16px;
-    border-radius: 8px;
-    margin: 12px 0;
-    color: var(--text);
-  }
-  .warn-box {
-    background: var(--warn-bg);
-    border-left: 4px solid var(--warn-border);
-    padding: 12px 14px;
-    border-radius: 6px;
-    margin: 12px 0;
-    font-size: 0.95em;
-  }
-  .checklist-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 8px 0;
-    border-bottom: 1px dashed var(--border);
-    cursor: pointer;
-    font-size: 0.94em;
-  }
-  .checklist-item:last-child { border-bottom: none; }
-  .checklist-item input[type="checkbox"] {
-    width: 20px;
-    height: 20px;
-    margin-top: 3px;
-    accent-color: var(--primary);
-    flex-shrink: 0;
-  }
-  .speech-box {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    padding: 14px;
-    border-radius: 8px;
-    margin-top: 10px;
-  }
-  .lang-label {
-    font-size: 0.8em;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: var(--primary);
-    margin-bottom: 6px;
-    display: block;
-  }
-  ul.steps { padding-left: 20px; }
-  ul.steps li { margin-bottom: 8px; }
-  .info-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 8px;
-    font-size: 0.94em;
-  }
-  .info-table th, .info-table td {
-    border: 1px solid var(--border);
-    padding: 10px 12px;
-    text-align: left;
-    vertical-align: top;
-  }
-  .info-table th {
-    background: var(--primary-light);
-    color: var(--primary);
-    font-weight: 700;
-  }
-   /* === Языковые блоки === */
-  :not(body).lang-ru, :not(body).lang-tt { display: none; }
-  body.lang-ru :not(body).lang-ru { display: block; }
-  body.lang-tt :not(body).lang-tt { display: block; }
-  span.lang-ru, span.lang-tt { display: none; }
-  body.lang-ru span.lang-ru { display: inline; }
-  body.lang-tt span.lang-tt { display: inline; }
-
-  /* === Калькулятор Фараида === */
-  .faraid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
-  .faraid-field { background: var(--bg); border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px; display: flex; flex-direction: column; gap: 6px; font-size: 0.92em; }
-  .faraid-field input[type="number"], .faraid-field select { padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); font-size: 1em; width: 100%; }
-  .faraid-check { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; }
-  .faraid-check input { width: 18px; height: 18px; accent-color: var(--primary); }
-
-  /* Кнопка наверх */
-  #btn-top {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: var(--primary);
-    color: #fff;
-    border: none;
-    font-size: 1.4em;
-    cursor: pointer;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
-    display: none;
-    z-index: 200;
-  }
-  #btn-top.show { display: block; }
-  /* Печать */
-    @media print {
-    header, .controls, .nav-bar, #btn-top, .btn-back, .btn-small, .no-print { display: none !important; }
-    body { background: #fff !important; color: #000 !important; font-size: 11pt; padding: 0; }
-    .container { max-width: 100%; padding: 0; }
-    .card { border: 1px solid #bbb; box-shadow: none; break-inside: avoid; page-break-inside: avoid; margin-bottom: 12px; padding: 12px; }
-    .arabic { background: #f5f5f5 !important; border: 1px solid #ddd; font-size: 1.35em; }
-    .speech-box, .warn-box { background: #fafafa !important; border-color: #ccc; }
-    .section-view { display: none !important; }
-    .section-view.active { display: block !important; }
-  }
-</style>
+<meta name="theme-color" content="#1b5e20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
 </head>
 <body class="lang-ru">
 
@@ -313,7 +41,6 @@
            data-tt="Классик гарәпчә башлангыч, икенче хөтбә, тәрҗемә һәм кыска вәгазьләр.">
           Классическое арабское начало, вторая хутба, перевод и короткие вагазы.
         </p>
-        <span class="badge" data-ru="Готово • " data-tt="Әзер • ">Готово • </span>
       </div>
 
       <div class="menu-card" onclick="openSection('naming')">
@@ -322,7 +49,6 @@
            data-tt="Азан һәм икамәт, йола сөннәтләре, гакыйка кагыйдәләре һәм гаиләгә котлау.">
           Азан и икамат, сунны обряда, правила акыки и поздравление семье.
         </p>
-        <span class="badge" data-ru="Готово • " data-tt="Әзер • ">Готово • </span>
       </div>
 
       <div class="menu-card" onclick="openSection('nikah')">
@@ -331,7 +57,6 @@
            data-tt="Шартлар чек-листы (вәли, шаһитлар, мәһәр), хөтбә, иҗаб-кабул һәм васыять.">
           Чек-лист условий (вали, свидетели, махр), хутба, иджаб-кабуль и напутствие.
         </p>
-        <span class="badge" data-ru="Обновлено • " data-tt="Яңартылды • ">Обновлено • </span>
       </div>
 
       <div class="menu-card" onclick="openSection('talaq')">
@@ -340,7 +65,6 @@
            data-tt="Талак төрләре (раҗгый / баин), гыйддә кагыйдәләре һәм мөһим искәртүләр.">
           Виды развода (радж‘и / баин), правила идды и важные предостережения.
         </p>
-        <span class="badge" data-ru="Готово • " data-tt="Әзер • ">Готово • </span>
       </div>
 
       <div class="menu-card" onclick="openSection('janaza')">
@@ -349,32 +73,29 @@
            data-tt="Үлем алды хәленнән күмүгә кадәр алгоритм, тәкбирләр һәм догалар.">
           Алгоритм от предсмертного состояния до погребения, такбиры и дуа.
         </p>
-        <span class="badge" data-ru="Готово • " data-tt="Әзер • ">Готово • </span>
       </div>
 
       <div class="menu-card" onclick="openSection('mirath')">
         <h2 data-ru="6. Наследство (Фараид)" data-tt="6. Мирас (Фәраиз)">6. Наследство (Фараид)</h2>
-        <p data-ru="Очередность выплат, обязательные доли супругов, детей и родителей."
-           data-tt="Түләүләр тәртибе, ир-хатын, балалар һәм әти-әни өлешләре.">
-          Очередность выплат, обязательные доли супругов, детей и родителей.
+        <p data-ru="Калькулятор долей, очередность выплат, доли супругов, детей и родителей."
+           data-tt="Өлешләр калькуляторы, түләүләр тәртибе, ир-хатын, балалар һәм әти-әни өлешләре.">
+          Калькулятор долей, очередность выплат, доли супругов, детей и родителей.
         </p>
-        <span class="badge" data-ru="Готово • " data-tt="Әзер • ">Готово • </span>
       </div>
+
       <div class="menu-card" onclick="openSection('majlis')">
         <h2 data-ru="7. Коръән ашы (Меджлис)" data-tt="7. Коръән ашы (Мәҗлес)">7. Коръән ашы (Меджлис)</h2>
         <p data-ru="Порядок проведения меджлиса, суры для чтения и дуа-багышлау."
            data-tt="Мәҗлес үткәрү тәртибе, укыла торган сүрәләр һәм багышлау догасы.">
           Порядок проведения меджлиса, суры для чтения и дуа-багышлау.
         </p>
-        <span class="badge" data-ru="Новое • " data-tt="Яңа • ">Новое • </span>
       </div>
     </div>
   </div>
-
   <!-- ===== ХУТБА ===== -->
   <div id="sec-khutba" class="section-view">
     <div class="nav-bar">
-      <div class="nav-bar" style="margin-top: 20px;">       <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
+      <button class="btn-back" onclick="showMenu()" data-ru="В меню" data-tt="Менюга">В меню</button>
       <strong data-ru="Хутба (Джума)" data-tt="Хөтбә (Җомга)">Хутба (Джума)</strong>
       <button class="btn-small" onclick="window.print()" data-ru="🖨 Печать" data-tt="🖨 Бастыру">🖨 Печать</button>
     </div>
@@ -416,9 +137,7 @@
         <span class="lang-label">Мәгънәви тәрҗемә (Татарча)</span>
         Хакыйкатьтә, барча мактау Аллаһка хас! Без Аны мактыйбыз, Аннан ярдәм һәм ярлыкау сорыйбыз. Бер Аллаһтан башка илаһ юклыгына һәм Мөхәммәд Аның колы һәм илчесе булуына шәһадәт бирәм. Ий Аллаһның коллары! Сезгә һәм үземә тәкъвалыкны васыять итәм. Аллаһ Тәгалә әйтте: «Ий иман китергән кешеләр! Аллаһтан тиешле рәвештә куркыгыз һәм бары тик мөселман булган хәлдә генә вафат булыгыз». Пәйгамбәребез ﷺ әйтте: «Кайда гына булсаң да Аллаһтан курык, начар гамәл артыннан ук аны юып төшерә торган яхшы гамәл кыл һәм кешеләр белән күркәм холык белән мөгамәлә ит».
       </div>
-    </div>
-
-    <div class="card">
+    </div>    <div class="card">
       <h3 data-ru="Вторая хутба (После короткого присаживания)" data-tt="Икенче хөтбә (Кыска утырыштан соң)">Вторая хутба (После короткого присаживания)</h3>
       <div class="arabic">
         الْحَمْدُ لِلَّهِ حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ.
@@ -438,9 +157,9 @@
     </div>
 
     <div class="card">
-      <h3 data-ru="Короткий вагаз перед хутбой (Уважение к родителям и соседям)"
-          data-tt="Хөтбә алдыннан кыска вәгазь (Әти-әнигә һәм күршеләргә хөрмәт)">
-        Короткий вагаз перед хутбой (Уважение к родителям и соседям)
+      <h3 data-ru="Короткий вагаз №1 (Уважение к родителям и соседям)"
+          data-tt="Кыска вәгазь №1 (Әти-әнигә һәм күршеләргә хөрмәт)">
+        Короткий вагаз №1 (Уважение к родителям и соседям)
       </h3>
       <div class="speech-box lang-ru">
         <span class="lang-label">На русском языке</span>
@@ -451,6 +170,7 @@
         Хөрмәтле дин кардәшләрем, авылдашлар! Бүген Аллаһ йортына җомга намазына җыелган вакытта, тормышыбызның ике мөһим терәген — әти-әниләргә хөрмәт һәм күршеләр белән тату яшәү хакында искә төшерик. Аллаһ Тәгалә Коръәндә Үзенә гыйбадәт кылудан соң ук ата-анага игелек кылуны кушты. Әгәр әти-әниләрегез исән булса — хәлләрен белегез, йомшак сүз белән эндәшегез һәм догаларын алыгыз. Әгәр алар бакыйлыкка күчкән булсалар — рухларына багышлап Коръән укыгыз, дога кылыгыз. Шулай ук күршеләр белән дус-тату яшик, чөнки авыл җирендә без барыбыз да бер гаилә кебек: шатлыгыбыз да, кайгыбыз да уртак. Аллаһ Тәгалә җомга намазларыбызны кабул итсен!
       </div>
     </div>
+
     <div class="card">
       <h3 data-ru="Короткий вагаз №2 (Ценность времени и благодарность)"
           data-tt="Кыска вәгазь №2 (Вакыт кадере һәм шөкер итү)">
@@ -467,14 +187,13 @@
     </div>
 
     <div class="nav-bar" style="margin-top: 20px;">
-      <div class="nav-bar" style="margin-top: 20px;">       <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
+      <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
     </div>
   </div>
-
   <!-- ===== ИМЯНАРЕЧЕНИЕ ===== -->
   <div id="sec-naming" class="section-view">
     <div class="nav-bar">
-      <div class="nav-bar" style="margin-top: 20px;">       <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
+      <button class="btn-back" onclick="showMenu()" data-ru="В меню" data-tt="Менюга">В меню</button>
       <strong data-ru="Имянаречение (Исем кушу)" data-tt="Исем кушу">Имянаречение (Исем кушу)</strong>
       <button class="btn-small" onclick="window.print()" data-ru="🖨 Печать" data-tt="🖨 Бастыру">🖨 Печать</button>
     </div>
@@ -483,7 +202,7 @@
       <h3 data-ru="Пошаговый порядок обряда (Ханафи)" data-tt="Йола тәртибе (Хәнәфи)">Пошаговый порядок обряда (Ханафи)</h3>
       <ul class="steps">
         <li data-ru="<strong>Омовение и Кибла:</strong> Имам берет ребенка на руки (или ребенок лежит на подушке перед ним), поворачивается лицом к Кибле."
-            data-tt="<strong>Дәрет һәм Кибла:</strong> Имам баланы кулына ала (яки бала алдында мендәр өстендә ята), Киблага йөзен бор.">
+            data-tt="<strong>Дәрет һәм Кибла:</strong> Имам баланы кулына ала (яки бала алдында мендәр өстендә ята), Киблага йөзен бора.">
           <strong>Омовение и Кибла:</strong> Имам берет ребенка на руки (или ребенок лежит на подушке перед ним), поворачивается лицом к Кибле.
         </li>
         <li data-ru="<strong>Азан в правое ухо:</strong> Тихим, спокойным голосом (не крича, чтобы не испугать младенца) читается полный азан."
@@ -540,14 +259,13 @@
     </div>
 
     <div class="nav-bar" style="margin-top: 20px;">
-      <div class="nav-bar" style="margin-top: 20px;">       <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
+      <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
     </div>
   </div>
-
   <!-- ===== НИКАХ ===== -->
   <div id="sec-nikah" class="section-view">
     <div class="nav-bar">
-      <div class="nav-bar" style="margin-top: 20px;">       <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
+      <button class="btn-back" onclick="showMenu()" data-ru="В меню" data-tt="Менюга">В меню</button>
       <strong data-ru="Никах (Бракосочетание)" data-tt="Никах">Никах (Бракосочетание)</strong>
       <button class="btn-small" onclick="window.print()" data-ru="🖨 Печать" data-tt="🖨 Бастыру">🖨 Печать</button>
     </div>
@@ -582,7 +300,6 @@
         Хакыйкатьтә, барча мактау Аллаһка хас! Без Аны мактыйбыз, Аннан ярдәм һәм ярлыкау сорыйбыз. Бер Аллаһтан башка илаһ юклыгына һәм Мөхәммәд Аның колы һәм илчесе булуына шәһадәт бирәм. Аллаһ Тәгалә әйтте: «Ий кешеләр! Сезне бер җаннан яраткан, аннан аның парын бар кылган һәм аларның икесеннән күп ирләр һәм хатыннар тараткан Раббыгыздан куркыгыз. Аның исеме белән бер-берегездән сорый торган Аллаһтан куркыгыз һәм туганлык җепләрен өзүдән сакланыгыз. Хакыйкатьтә, Аллаһ сезне күзәтеп торучы». Һәм Аллаһның илчесе ﷺ әйтте: «Никах — минем сөннәтемнән, кем минем сөннәтемнән баш тарта икән, ул миннән түгел».
       </div>
     </div>
-
     <div class="card">
       <h3 data-ru="Формула заключения брака (Иджаб и Кабуль)" data-tt="Никах төзү формуласы (Иҗаб һәм Кабул)">Формула заключения брака (Иджаб и Кабуль)</h3>
       <div class="warn-box" data-ru="<strong>Важно:</strong> Слова предложения (Иджаб) и принятия (Кабуль) должны быть произнесены в прошедшем времени (например: «я вышла замуж» / «я взял в жены») в одном собрании в присутствии свидетелей."
@@ -641,14 +358,13 @@
     </div>
 
     <div class="nav-bar" style="margin-top: 20px;">
-      <div class="nav-bar" style="margin-top: 20px;">       <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
+      <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
     </div>
   </div>
-
   <!-- ===== ТАЛАК ===== -->
   <div id="sec-talaq" class="section-view">
     <div class="nav-bar">
-      <div class="nav-bar" style="margin-top: 20px;">       <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
+      <button class="btn-back" onclick="showMenu()" data-ru="В меню" data-tt="Менюга">В меню</button>
       <strong data-ru="Развод (Талак)" data-tt="Талак">Развод (Талак)</strong>
       <button class="btn-small" onclick="window.print()" data-ru="🖨 Печать" data-tt="🖨 Бастыру">🖨 Печать</button>
     </div>
@@ -695,7 +411,6 @@
         </li>
       </ul>
     </div>
-
     <div class="card">
       <h3 data-ru="Срок выжидания (Идда)" data-tt="Көтү вакыты (Гыйддә)">Срок выжидания (Идда)</h3>
       <table class="info-table">
@@ -709,7 +424,7 @@
         </tr>
         <tr>
           <td data-ru="Беременная" data-tt="Йөкле">Беременная</td>
-          <td data-ru="<strong>До момента родов</strong> (даже если роды наступят через несколько дней)." data-tt="<strong>Бала туганга кадәр</strong> (бала берничә көннән тусә дә)."><strong>До момента родов</strong> (даже если роды наступят через несколько дней).</td>
+          <td data-ru="<strong>До момента родов</strong> (даже если роды наступят через несколько дней)." data-tt="<strong>Бала туганга кадәр</strong> (бала берничә көннән туса да)."><strong>До момента родов</strong> (даже если роды наступят через несколько дней).</td>
         </tr>
         <tr>
           <td data-ru="Нет менструаций (по возрасту/болезни)" data-tt="Айлыгы юк (яшь/авыру сәбәпле)">Нет менструаций (по возрасту/болезни)</td>
@@ -740,14 +455,13 @@
     </div>
 
     <div class="nav-bar" style="margin-top: 20px;">
-      <div class="nav-bar" style="margin-top: 20px;">       <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
+      <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
     </div>
   </div>
-
   <!-- ===== ДЖАНАЗА ===== -->
   <div id="sec-janaza" class="section-view">
     <div class="nav-bar">
-      <div class="nav-bar" style="margin-top: 20px;">       <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
+      <button class="btn-back" onclick="showMenu()" data-ru="В меню" data-tt="Менюга">В меню</button>
       <strong data-ru="Похороны (Джаназа)" data-tt="Җеназа">Похороны (Джаназа)</strong>
       <button class="btn-small" onclick="window.print()" data-ru="🖨 Печать" data-tt="🖨 Бастыру">🖨 Печать</button>
     </div>
@@ -764,7 +478,7 @@
           <strong>После смерти:</strong> закрыть глаза, подвязать челюсть, накрыть тело, выпрямить конечности, сообщить родственникам и имаму. Подготовку к погребению желательно ускорить.
         </li>
         <li data-ru="<strong>Гусль (обмывание):</strong> совершается с соблюдением правил: мужчину обмывают мужчины, женщину — женщины. Вода должна быть чистой. При невозможности полноценного обмывания допускается таяммум."
-            data-tt="<strong>Госел (юу):</strong> кагыйдәләргә туры китереп башкарыла: ирне ирләр, хатынны хатыннар юа. Су чиста булырга тиеш. Тулы йолып булмаганда тәяммүм рөхсәт ителә.">
+            data-tt="<strong>Госел (юу):</strong> кагыйдәләргә туры китереп башкарыла: ирне ирләр, хатынны хатыннар юа. Су чиста булырга тиеш. Тулы юып булмаганда тәяммүм рөхсәт ителә.">
           <strong>Гусль (обмывание):</strong> совершается с соблюдением правил: мужчину обмывают мужчины, женщину — женщины. Вода должна быть чистой. При невозможности полноценного обмывания допускается таяммум.
         </li>
         <li data-ru="<strong>Кафан (саван):</strong> мужчину заворачивают в 3 слоя ткани, женщину — в 5 слоёв. Ткань должна быть чистой, без излишней роскоши."
@@ -785,13 +499,12 @@
         </li>
       </ul>
     </div>
-
     <div class="card">
       <h3 data-ru="Джаназа-намаз: 4 такбира (Ханафи)" data-tt="Җеназа намазы: 4 тәкбир (Хәнәфи)">Джаназа-намаз: 4 такбира (Ханафи)</h3>
       <ul class="steps">
-        <li data-ru="<strong>1-й такбир:</strong> «Аллаху акбар». После него читается «Субханака...» (санджа/истифтах)."
+        <li data-ru="<strong>1-й такбир:</strong> «Аллаху акбар». После него читается «Субханака...» (сана/истифтах)."
             data-tt="<strong>1-нче тәкбир:</strong> «Аллаһу әкбәр». Аннан соң «Сөбханәкә...» (сәнә/истифтах) укыла.">
-          <strong>1-й такбир:</strong> «Аллаху акбар». После него читается «Субханака...» (санджа/истифтах).
+          <strong>1-й такбир:</strong> «Аллаху акбар». После него читается «Субханака...» (сана/истифтах).
         </li>
         <li data-ru="<strong>2-й такбир:</strong> после него читается салават Пророку ﷺ."
             data-tt="<strong>2-нче тәкбир:</strong> аннан соң Пәйгамбәргә ﷺ салават укыла.">
@@ -846,14 +559,13 @@
     </div>
 
     <div class="nav-bar" style="margin-top: 20px;">
-      <div class="nav-bar" style="margin-top: 20px;">       <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
+      <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
     </div>
   </div>
-
   <!-- ===== НАСЛЕДСТВО ===== -->
   <div id="sec-mirath" class="section-view">
     <div class="nav-bar">
-      <div class="nav-bar" style="margin-top: 20px;">       <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
+      <button class="btn-back" onclick="showMenu()" data-ru="В меню" data-tt="Менюга">В меню</button>
       <strong data-ru="Наследство (Фараид)" data-tt="Мирас (Фәраиз)">Наследство (Фараид)</strong>
       <button class="btn-small" onclick="window.print()" data-ru="🖨 Печать" data-tt="🖨 Бастыру">🖨 Печать</button>
     </div>
@@ -920,11 +632,6 @@
           <td data-ru="Наследуют при отсутствии детей, внуков по мужской линии и отца. Доли зависят от количества и пола; в сложных случаях — обязательна консультация специалиста." data-tt="Балалар, ир токымыннан оныклар һәм әти булмаганда мирас алалар. Өлешләр санына һәм җенесенә бәйле; катлаулы очракларда белгеч белән киңәшү мәҗбүри.">Наследуют при отсутствии детей, внуков по мужской линии и отца. Доли зависят от количества и пола; в сложных случаях — обязательна консультация специалиста.</td>
         </tr>
       </table>
-      <p style="font-size: 0.9em; color: var(--muted); margin-top: 10px;"
-         data-ru="<em>Примечание:</em> Таблица упрощена и не заменяет расчёт фараида. При наличии беременной жены, нескольких жён, завещания, долгов, спорного имущества или дальних родственников обратитесь к имаму/специалисту по фараиду."
-         data-tt="<em>Искәрмә:</em> Таблица гадиләштерелгән һәм фәраиз исәбен алыштырмый. Йөкле хатын, берничә хатын, васыять, бурычлар, бәхәсле мөлкәт яки ерак туганнар булганда имамга/фәраиз белгеченә мөрәҗәгать итегез.">
-        <em>Примечание:</em> Таблица упрощена и не заменяет расчёт фараида. При наличии беременной жены, нескольких жён, завещания, долгов, спорного имущества или дальних родственников обратитесь к имаму/специалисту по фараиду.
-            </p>
     </div>
 
     <div class="card no-print">
@@ -989,11 +696,9 @@
 
       <div id="faraid-result" style="margin-top: 14px;"></div>
     </div>
-    <!-- КОНЕЦ БЛОКА КАЛЬКУЛЯТОРА -->
 
     <div class="card">
       <h3 data-ru="Напутствие имама наследникам" data-tt="Имамның мирасчыларга васыяте">Напутствие имама наследникам</h3>
-
       <div class="speech-box lang-ru">
         <span class="lang-label">На русском языке</span>
         Уважаемые родственники! Раздел наследства — это испытание для семьи. Не допускайте несправедливости, обмана и ссор. Всевышний Аллах установил доли наследников в Коране, и соблюдение этих норм — часть веры. Начните с выплаты долгов и исполнения завещания, затем разделите имущество по шариату. Если кто-то добровольно уступит свою долю — это благодеяние, но нельзя принуждать к этому. Проявите терпение и милосердие друг к другу, ведь после смерти человека остаются его дела и доброе имя.
@@ -1005,13 +710,13 @@
     </div>
 
     <div class="nav-bar" style="margin-top: 20px;">
-      <div class="nav-bar" style="margin-top: 20px;">       <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
+      <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
     </div>
   </div>
   <!-- ===== КОРЪЭН АШЫ ===== -->
   <div id="sec-majlis" class="section-view">
     <div class="nav-bar">
-      <div class="nav-bar" style="margin-top: 20px;">       <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
+      <button class="btn-back" onclick="showMenu()" data-ru="В меню" data-tt="Менюга">В меню</button>
       <strong data-ru="Коръән ашы (Меджлис)" data-tt="Коръән ашы (Мәҗлес)">Коръән ашы (Меджлис)</strong>
       <button class="btn-small" onclick="window.print()" data-ru="🖨 Печать" data-tt="🖨 Бастыру">🖨 Печать</button>
     </div>
@@ -1050,368 +755,14 @@
     </div>
 
     <div class="nav-bar" style="margin-top: 20px;">
-      <div class="nav-bar" style="margin-top: 20px;">       <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
+      <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-ru="Вверх" data-tt="Үргә">Вверх</button>
     </div>
   </div>
 
 </div>
 
 <button id="btn-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-  
-<script>
-  /* ===== Язык ===== */
-  let currentLang = localStorage.getItem('imamLang') || 'ru';
 
-  function setLang(lang) {
-    currentLang = lang;
-    document.body.classList.remove('lang-ru', 'lang-tt');
-    document.body.classList.add('lang-' + lang);
-    document.documentElement.lang = (lang === 'tt') ? 'tt' : 'ru';
-    localStorage.setItem('imamLang', lang);
-    updateLangButtons();
-    updateDataAttrs();
-    renderChecklist();
-    calcFaraid();
-  }
-
-  function updateLangButtons() {
-    document.getElementById('lang-ru-btn').classList.toggle('active-lang', currentLang === 'ru');
-    document.getElementById('lang-tt-btn').classList.toggle('active-lang', currentLang === 'tt');
-  }
-
-  function updateDataAttrs() {
-    document.querySelectorAll('[data-ru][data-tt]').forEach(el => {
-      el.innerHTML = el.getAttribute('data-' + currentLang);
-    });
-  }
-
-  /* ===== Чек-лист ниакаха ===== */
-  const nikahItems = [
-    {
-      ru: '<strong>Вероисповедание:</strong> Жених — мусульманин. Невеста — мусульманка (или целомудренная христианка/иудейка, но предпочтительно оба мусульманина).',
-      tt: '<strong>Дин тоту:</strong> Кияү — мөселман. Кәләш — мөселман (яки гыйффәтле христиан/яһүди, ләкин икесенең дә мөселман булуы хәерлерәк).'
-    },
-    {
-      ru: '<strong>Отсутствие препятствий:</strong> Нет близкого или молочного родства; невеста не замужем и не в периоде идда.',
-      tt: '<strong>Каршылыклар булмау:</strong> Якын яки сөт туганлыгы юк; кәләш кияүдә түгел һәм гыйддә (аерылышу/толлык) вакытында түгел.'
-    },
-    {
-      ru: '<strong>Согласие невесты:</strong> Девушка/женщина дает ясное добровольное согласие на брак.',
-      tt: '<strong>Кәләшнең ризалыгы:</strong> Кыз/хатын никахка үз ирке белән ачык ризалык бирә.'
-    },
-    {
-      ru: '<strong>Свидетели (Шухуд):</strong> Присутствуют минимум <strong>2 совершеннолетних мужчины-мусульманина</strong> (или 1 мужчина и 2 женщины), слышащие согласие.',
-      tt: '<strong>Шаһитлар:</strong> Кимендә <strong>2 балигъ булган мөселман ир-ат</strong> (яки 1 ир һәм 2 хатын-кыз) бар һәм алар ризалык сүзләрен ишетә.'
-    },
-    {
-      ru: '<strong>Махр (Свадебный дар):</strong> Размер согласован (минимум — 10 дирхамов, ~30 г серебра). Уточнено, что отдано сразу, а что в долг.',
-      tt: '<strong>Мәһәр:</strong> Күләме килешенгән (иң азы — 10 дирһәм, ~30 г көмеш). Күпмесе хәзер бирелгәне, күпмесе бурычка калганы ачыкланган.'
-    },
-    {
-      ru: '<strong>Вали (Опекун):</strong> Отец или ближайший родственник-мужчина присутствует и одобряет брак (важная сунна и гарантия мира в семье).',
-      tt: '<strong>Вәли (Опекун):</strong> Әтисе яки якын ир туганы катнаша һәм никахны хуплый (мөһим сөннәт һәм гаилә тынычлыгы нигезе).'
-    }
-  ];
-
-  function renderChecklist() {
-    const container = document.getElementById('nikah-checklist');
-    if (!container) return;
-    const saved = JSON.parse(localStorage.getItem('nikahChecklist') || '[]');
-    container.innerHTML = '';
-    nikahItems.forEach((item, i) => {
-      const label = document.createElement('label');
-      label.className = 'checklist-item';
-      const cb = document.createElement('input');
-      cb.type = 'checkbox';
-      cb.checked = !!saved[i];
-      cb.addEventListener('change', () => {
-        const arr = JSON.parse(localStorage.getItem('nikahChecklist') || '[]');
-        arr[i] = cb.checked;
-        localStorage.setItem('nikahChecklist', JSON.stringify(arr));
-      });
-      const span = document.createElement('span');
-      span.innerHTML = item[currentLang];
-      label.appendChild(cb);
-      label.appendChild(span);
-      container.appendChild(label);
-    });
-  }
-
-  /* ===== Навигация ===== */
-  function showMenu() {
-    document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
-    document.getElementById('menu-view').style.display = 'block';
-    window.scrollTo(0, 0);
-  }
-
-  function openSection(id) {
-    const target = document.getElementById('sec-' + id);
-    if (!target) {
-      alert(currentLang === 'ru' ? 'Этот раздел будет добавлен в следующей версии файла.' : 'Бу бүлек файлның киләсе версиясендә өстәләчәк.');
-      return;
-    }
-    document.getElementById('menu-view').style.display = 'none';
-    document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
-    target.classList.add('active');
-    window.scrollTo(0, 0);
-  }
-
-  /* ===== Шрифт и тема ===== */
-  let currentFont = parseInt(localStorage.getItem('imamFont') || '18', 10);
-
-  function changeFont(delta) {
-    currentFont = Math.min(28, Math.max(14, currentFont + delta));
-    document.documentElement.style.setProperty('--base-font', currentFont + 'px');
-    localStorage.setItem('imamFont', currentFont);
-  }
-
-  function toggleDark() {
-    document.body.classList.toggle('dark-mode');
-    localStorage.setItem('imamDark', document.body.classList.contains('dark-mode') ? '1' : '0');
-  }
-
-  /* ===== Кнопка наверх ===== */
-  window.addEventListener('scroll', () => {
-    document.getElementById('btn-top').classList.toggle('show', window.scrollY > 300);
-  });
-
-  /* ===== Инициализация ===== */
-  document.addEventListener('DOMContentLoaded', () => {
-    document.documentElement.style.setProperty('--base-font', currentFont + 'px');
-    if (localStorage.getItem('imamDark') === '1') {
-      document.body.classList.add('dark-mode');
-    }
-    setLang(currentLang);
-  });
-  function resetChecklist() {
-    localStorage.removeItem('nikahChecklist');
-    renderChecklist();
-  }
-    /* ===== Калькулятор Фараида (Ханафи) ===== */
-  function toggleSpouseLabel() {
-    const dec = document.getElementById('f-deceased').value;
-    const lbl = document.getElementById('f-spouse-label');
-    const wivesWrap = document.getElementById('f-wives-wrap');
-    if (dec === 'm') {
-      lbl.setAttribute('data-ru', 'Есть жена');
-      lbl.setAttribute('data-tt', 'Хатыны бар');
-      wivesWrap.style.display = 'flex';
-    } else {
-      lbl.setAttribute('data-ru', 'Есть муж');
-      lbl.setAttribute('data-tt', 'Ире бар');
-      wivesWrap.style.display = 'none';
-    }
-    lbl.innerHTML = lbl.getAttribute('data-' + currentLang);
-  }
-
-  function resetFaraid() {
-    document.getElementById('f-deceased').value = 'm';
-    document.getElementById('f-spouse').checked = false;
-    document.getElementById('f-wives').value = 1;
-    document.getElementById('f-father').checked = false;
-    document.getElementById('f-mother').checked = false;
-    document.getElementById('f-sons').value = 0;
-    document.getElementById('f-daughters').value = 0;
-    document.getElementById('f-amount').value = '';
-    toggleSpouseLabel();
-    document.getElementById('faraid-result').innerHTML = '';
-  }
-
-  function calcFaraid() {
-    const resBox = document.getElementById('faraid-result');
-    if (!resBox) return;
-
-    const dec = document.getElementById('f-deceased').value;
-    const hasSpouse = document.getElementById('f-spouse').checked;
-    const wives = Math.min(4, Math.max(1, parseInt(document.getElementById('f-wives').value || '1', 10)));
-    const hasFather = document.getElementById('f-father').checked;
-    const hasMother = document.getElementById('f-mother').checked;
-    const sons = Math.max(0, parseInt(document.getElementById('f-sons').value || '0', 10));
-    const daughters = Math.max(0, parseInt(document.getElementById('f-daughters').value || '0', 10));
-    const amount = Math.max(0, parseFloat(document.getElementById('f-amount').value || '0'));
-
-    const hasChildren = (sons + daughters) > 0;
-    let shares = [];
-
-    if (!hasSpouse && !hasFather && !hasMother && !hasChildren) {
-      resBox.innerHTML = '';
-      return;
-    }
-
-    // 1. Супруг / Супруга
-    let spouseShare = 0;
-    if (hasSpouse) {
-      if (dec === 'm') {
-        spouseShare = hasChildren ? (1 / 8) : (1 / 4);
-        shares.push({
-          nameRu: wives > 1 ? `Жёны (${wives} чел., на всех)` : 'Жена',
-          nameTt: wives > 1 ? `Хатыннар (${wives} кеше, барысына)` : 'Хатын',
-          fixed: spouseShare,
-          asabaWeight: 0,
-          isSpouse: true,
-          noteRu: hasChildren ? '1/8 (есть дети)' : '1/4 (нет детей)',
-          noteTt: hasChildren ? '1/8 (балалар бар)' : '1/4 (балалар юк)'
-        });
-      } else {
-        spouseShare = hasChildren ? (1 / 4) : (1 / 2);
-        shares.push({
-          nameRu: 'Муж',
-          nameTt: 'Ир',
-          fixed: spouseShare,
-          asabaWeight: 0,
-          isSpouse: true,
-          noteRu: hasChildren ? '1/4 (есть дети)' : '1/2 (нет детей)',
-          noteTt: hasChildren ? '1/4 (балалар бар)' : '1/2 (балалар юк)'
-        });
-      }
-    }
-
-    // 2. Мать (с учетом правила Умарийятайн)
-    if (hasMother) {
-      const isUmariyyatayn = hasSpouse && hasFather && !hasChildren;
-      let mShare = isUmariyyatayn ? ((1 - spouseShare) / 3) : (hasChildren ? (1 / 6) : (1 / 3));
-      shares.push({
-        nameRu: 'Мать',
-        nameTt: 'Әни',
-        fixed: mShare,
-        asabaWeight: 0,
-        isSpouse: false,
-        noteRu: isUmariyyatayn ? '1/3 от остатка после супруга' : (hasChildren ? '1/6 (есть дети)' : '1/3 (нет детей)'),
-        noteTt: isUmariyyatayn ? 'Ир/хатын өлешеннән калганның 1/3 өлеше' : (hasChildren ? '1/6 (балалар бар)' : '1/3 (балалар юк)')
-      });
-    }
-
-    // 3. Отец
-    if (hasFather) {
-      if (sons > 0) {
-        shares.push({
-          nameRu: 'Отец',
-          nameTt: 'Әти',
-          fixed: 1 / 6,
-          asabaWeight: 0,
-          isSpouse: false,
-          noteRu: '1/6 (при наличии сына)',
-          noteTt: '1/6 (ул булганда)'
-        });
-      } else if (daughters > 0) {
-        shares.push({
-          nameRu: 'Отец',
-          nameTt: 'Әти',
-          fixed: 1 / 6,
-          asabaWeight: 1,
-          isSpouse: false,
-          noteRu: '1/6 + остаток (асаба)',
-          noteTt: '1/6 + калдык (гасыйб)'
-        });
-      } else {
-        shares.push({
-          nameRu: 'Отец',
-          nameTt: 'Әти',
-          fixed: 0,
-          asabaWeight: 1,
-          isSpouse: false,
-          noteRu: 'Весь остаток (асаба)',
-          noteTt: 'Бөтен калдык (гасыйб)'
-        });
-      }
-    }
-
-    // 4. Дети
-    if (sons > 0) {
-      shares.push({
-        nameRu: `Сыновья (${sons} чел.)`,
-        nameTt: `Уллар (${sons} кеше)`,
-        fixed: 0,
-        asabaWeight: sons * 2,
-        isSpouse: false,
-        noteRu: 'Остаток (асаба, 2 доли на сына)',
-        noteTt: 'Калдык (гасыйб, һәр улга 2 өлеш)'
-      });
-      if (daughters > 0) {
-        shares.push({
-          nameRu: `Дочери (${daughters} чел.)`,
-          nameTt: `Кызлар (${daughters} кеше)`,
-          fixed: 0,
-          asabaWeight: daughters * 1,
-          isSpouse: false,
-          noteRu: 'Остаток (асаба, 1 доля на дочь)',
-          noteTt: 'Калдык (гасыйб, һәр кызга 1 өлеш)'
-        });
-      }
-    } else if (daughters > 0) {
-      shares.push({
-        nameRu: daughters === 1 ? 'Дочь (1 чел.)' : `Дочери (${daughters} чел., на всех)`,
-        nameTt: daughters === 1 ? 'Кыз (1 кеше)' : `Кызлар (${daughters} кеше, барысына)`,
-        fixed: daughters === 1 ? (1 / 2) : (2 / 3),
-        asabaWeight: 0,
-        isSpouse: false,
-        noteRu: daughters === 1 ? '1/2 (одна дочь без сыновей)' : '2/3 (2 и более дочери без сыновей)',
-        noteTt: daughters === 1 ? '1/2 (бер кыз, уллар юк)' : '2/3 (2 һәм күбрәк кыз, уллар юк)'
-      });
-    }
-
-    // Подсчет итоговых долей (Ауль, Асаба, Радд)
-    const totalFixed = shares.reduce((acc, s) => acc + s.fixed, 0);
-    const totalAsabaWeight = shares.reduce((acc, s) => acc + s.asabaWeight, 0);
-
-    if (totalFixed > 1.0001) {
-      // Ауль (пропорциональное уменьшение)
-      shares.forEach(s => { s.final = s.fixed / totalFixed; });
-    } else {
-      const residue = Math.max(0, 1 - totalFixed);
-      if (totalAsabaWeight > 0) {
-        shares.forEach(s => {
-          s.final = s.fixed + (residue * (s.asabaWeight / totalAsabaWeight));
-        });
-      } else if (residue > 0.0001) {
-        // Радд (ханафитский возврат остатка кровным наследникам, кроме супругов)
-        const bloodFixedSum = shares.filter(s => !s.isSpouse).reduce((acc, s) => acc + s.fixed, 0);
-        if (bloodFixedSum > 0) {
-          shares.forEach(s => {
-            s.final = s.isSpouse ? s.fixed : (s.fixed + residue * (s.fixed / bloodFixedSum));
-          });
-        } else {
-          shares.forEach(s => { s.final = s.fixed; });
-        }
-      } else {
-        shares.forEach(s => { s.final = s.fixed; });
-      }
-    }
-
-    const totalDistributed = shares.reduce((acc, s) => acc + s.final, 0);
-
-    // Формирование таблицы
-    let html = `<table class="info-table"><tr>
-      <th>${currentLang === 'ru' ? 'Наследник' : 'Мирасчы'}</th>
-      <th>${currentLang === 'ru' ? 'Правило' : 'Кагыйдә'}</th>
-      <th>${currentLang === 'ru' ? 'Доля (%)' : 'Өлеш (%)'}</th>
-      ${amount > 0 ? `<th>${currentLang === 'ru' ? 'Сумма' : 'Сумма'}</th>` : ''}
-    </tr>`;
-
-    shares.forEach(s => {
-      const pct = (s.final * 100).toFixed(2).replace(/\.00$/, '');
-      const sumStr = amount > 0 ? Math.round(amount * s.final).toLocaleString('ru-RU') : '';
-      html += `<tr>
-        <td><strong>${currentLang === 'ru' ? s.nameRu : s.nameTt}</strong></td>
-        <td>${currentLang === 'ru' ? s.noteRu : s.noteTt}</td>
-        <td><strong>${pct}%</strong></td>
-        ${amount > 0 ? `<td><strong>${sumStr}</strong></td>` : ''}
-      </tr>`;
-    });
-
-    html += `</table>`;
-
-    if (totalDistributed < 0.999) {
-      const remPct = ((1 - totalDistributed) * 100).toFixed(2).replace(/\.00$/, '');
-      html += `<div class="warn-box" style="margin-top: 10px;">${
-        currentLang === 'ru'
-          ? `<strong>Остаток (${remPct}%):</strong> Переходит к другим родственникам (братьям, сёстрам, дедушке и т.д.). Обратитесь к специалисту ДУМ.`
-          : `<strong>Калдык (${remPct}%):</strong> Башка туганнарга (абый-энеләргә, бабайга һ.б.) күчә. ДУМ белгеченә мөрәҗәгать итегез.`
-      }</div>`;
-    }
-
-    resBox.innerHTML = html;
-  }
-</script>
+<script src="app.js"></script>
 </body>
 </html>
