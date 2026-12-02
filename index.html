@@ -931,11 +931,76 @@
          data-ru="<em>Примечание:</em> Таблица упрощена и не заменяет расчёт фараида. При наличии беременной жены, нескольких жён, завещания, долгов, спорного имущества или дальних родственников обратитесь к имаму/специалисту по фараиду."
          data-tt="<em>Искәрмә:</em> Таблица гадиләштерелгән һәм фәраиз исәбен алыштырмый. Йөкле хатын, берничә хатын, васыять, бурычлар, бәхәсле мөлкәт яки ерак туганнар булганда имамга/фәраиз белгеченә мөрәҗәгать итегез.">
         <em>Примечание:</em> Таблица упрощена и не заменяет расчёт фараида. При наличии беременной жены, нескольких жён, завещания, долгов, спорного имущества или дальних родственников обратитесь к имаму/специалисту по фараиду.
-      </p>
+            </p>
     </div>
+
+    <div class="card no-print">
+      <h3 data-ru="Калькулятор долей (прямые наследники)" data-tt="Өлешләр калькуляторы (туры мирасчылар)">Калькулятор долей (прямые наследники)</h3>
+      <p style="font-size: 0.9em; color: var(--muted);"
+         data-ru="Укажите живых наследников и (по желанию) сумму наследства после выплаты долгов и васыята."
+         data-tt="Исән мирасчыларны һәм (теләсәгез) бурычлар белән васыятьтән соң калган мирас суммасын күрсәтегез.">
+        Укажите живых наследников и (по желанию) сумму наследства после выплаты долгов и васыята.
+      </p>
+
+      <div class="faraid-grid">
+        <div class="faraid-field">
+          <label><strong data-ru="Кто умер:" data-tt="Кем вафат булган:">Кто умер:</strong></label>
+          <select id="f-deceased" onchange="toggleSpouseLabel(); calcFaraid();">
+            <option value="m" data-ru="Мужчина (муж)" data-tt="Ир кеше (ир)">Мужчина (муж)</option>
+            <option value="f" data-ru="Женщина (жена)" data-tt="Хатын-кыз (хатын)">Женщина (жена)</option>
+          </select>
+        </div>
+
+        <div class="faraid-field">
+          <label class="faraid-check">
+            <input type="checkbox" id="f-spouse" onchange="calcFaraid()">
+            <span id="f-spouse-label" data-ru="Есть жена" data-tt="Хатыны бар">Есть жена</span>
+          </label>
+          <div id="f-wives-wrap" style="display: flex; align-items: center; gap: 6px; margin-top: 4px;">
+            <span style="font-size: 0.85em;" data-ru="Кол-во жён:" data-tt="Хатыннар саны:">Кол-во жён:</span>
+            <input type="number" id="f-wives" min="1" max="4" value="1" style="width: 65px;" onchange="calcFaraid()">
+          </div>
+        </div>
+
+        <div class="faraid-field">
+          <label class="faraid-check">
+            <input type="checkbox" id="f-father" onchange="calcFaraid()">
+            <span data-ru="Есть отец" data-tt="Әтисе бар">Есть отец</span>
+          </label>
+          <label class="faraid-check" style="margin-top: 4px;">
+            <input type="checkbox" id="f-mother" onchange="calcFaraid()">
+            <span data-ru="Есть мать" data-tt="Әнисе бар">Есть мать</span>
+          </label>
+        </div>
+
+        <div class="faraid-field">
+          <label><strong data-ru="Сыновья (кол-во):" data-tt="Уллар (саны):">Сыновья (кол-во):</strong></label>
+          <input type="number" id="f-sons" min="0" max="20" value="0" onchange="calcFaraid()">
+        </div>
+
+        <div class="faraid-field">
+          <label><strong data-ru="Дочери (кол-во):" data-tt="Кызлар (саны):">Дочери (кол-во):</strong></label>
+          <input type="number" id="f-daughters" min="0" max="20" value="0" onchange="calcFaraid()">
+        </div>
+
+        <div class="faraid-field">
+          <label><strong data-ru="Сумма наследства (необяз.):" data-tt="Мирас суммасы (мәҗбүри түгел):">Сумма наследства (необяз.):</strong></label>
+          <input type="number" id="f-amount" min="0" step="1000" placeholder="0" oninput="calcFaraid()">
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 8px; margin-top: 8px;">
+        <button class="btn-back" style="padding: 8px 14px;" onclick="calcFaraid()" data-ru="Рассчитать" data-tt="Исәпләү">Рассчитать</button>
+        <button class="btn-small" onclick="resetFaraid()" data-ru="Сбросить" data-tt="Чистарту">Сбросить</button>
+      </div>
+
+      <div id="faraid-result" style="margin-top: 14px;"></div>
+    </div>
+    <!-- КОНЕЦ БЛОКА КАЛЬКУЛЯТОРА -->
 
     <div class="card">
       <h3 data-ru="Напутствие имама наследникам" data-tt="Имамның мирасчыларга васыяте">Напутствие имама наследникам</h3>
+
       <div class="speech-box lang-ru">
         <span class="lang-label">На русском языке</span>
         Уважаемые родственники! Раздел наследства — это испытание для семьи. Не допускайте несправедливости, обмана и ссор. Всевышний Аллах установил доли наследников в Коране, и соблюдение этих норм — часть веры. Начните с выплаты долгов и исполнения завещания, затем разделите имущество по шариату. Если кто-то добровольно уступит свою долю — это благодеяние, но нельзя принуждать к этому. Проявите терпение и милосердие друг к другу, ведь после смерти человека остаются его дела и доброе имя.
@@ -999,7 +1064,10 @@
 </div>
 
 <button id="btn-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-
+toggleSpouseLabel(), 
+resetFaraid()
+calcFaraid()
+  
 <script>
   /* ===== Язык ===== */
   let currentLang = localStorage.getItem('imamLang') || 'ru';
