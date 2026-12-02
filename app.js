@@ -85,6 +85,10 @@ function resetChecklist() {
 function showMenu() {
   document.querySelectorAll('.section-view').forEach(function(el) {
     el.classList.remove('active');
+    el.style.display = 'none';
+    Array.from(el.children).forEach(function(child) {
+      child.style.display = '';
+    });
   });
   document.getElementById('menu-view').style.display = 'block';
   window.scrollTo(0, 0);
@@ -96,7 +100,24 @@ function openSection(id) {
   document.getElementById('menu-view').style.display = 'none';
   document.querySelectorAll('.section-view').forEach(function(el) {
     el.classList.remove('active');
+    el.style.display = 'none';
   });
+  let parent = target.parentElement;
+  while (parent && parent.classList && !parent.classList.contains('container')) {
+    if (parent.classList.contains('section-view')) {
+      parent.style.display = 'block';
+      Array.from(parent.children).forEach(function(child) {
+        if (child !== target && !child.contains(target)) {
+          child.style.display = 'none';
+        }
+      });
+    }
+    parent = parent.parentElement;
+  }
+  Array.from(target.children).forEach(function(child) {
+    child.style.display = '';
+  });
+  target.style.display = 'block';
   target.classList.add('active');
   window.scrollTo(0, 0);
 }
