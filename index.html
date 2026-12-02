@@ -245,12 +245,13 @@
     font-weight: 700;
   }
   /* === Языковые блоки === */
-  .lang-ru, .lang-tt { display: none; }
-  body.lang-ru .lang-ru { display: block; }
-  body.lang-tt .lang-tt { display: block; }
+  :not(body).lang-ru, :not(body).lang-tt { display: none; }
+  body.lang-ru :not(body).lang-ru { display: block; }
+  body.lang-tt :not(body).lang-tt { display: block; }
   span.lang-ru, span.lang-tt { display: none; }
   body.lang-ru span.lang-ru { display: inline; }
   body.lang-tt span.lang-tt { display: inline; }
+
   /* Кнопка наверх */
   #btn-top {
     position: fixed;
