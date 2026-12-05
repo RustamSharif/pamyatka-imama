@@ -19,7 +19,7 @@ function updateLangButtons() {
 }
 
 function updateDataAttrs() {
-  document.querySelectorAll('[data-ru][data-tt]').forEach(function(el) {
+  document.querySelectorAll('[data-ru][data-tt]').forEach(function (el) {
     el.innerHTML = el.getAttribute('data-' + currentLang);
   });
 }
@@ -57,13 +57,13 @@ function renderChecklist() {
   if (!container) return;
   const saved = JSON.parse(localStorage.getItem('nikahChecklist') || '[]');
   container.innerHTML = '';
-  nikahItems.forEach(function(item, i) {
+  nikahItems.forEach(function (item, i) {
     const label = document.createElement('label');
     label.className = 'checklist-item';
     const cb = document.createElement('input');
     cb.type = 'checkbox';
     cb.checked = !!saved[i];
-    cb.addEventListener('change', function() {
+    cb.addEventListener('change', function () {
       const arr = JSON.parse(localStorage.getItem('nikahChecklist') || '[]');
       arr[i] = cb.checked;
       localStorage.setItem('nikahChecklist', JSON.stringify(arr));
@@ -83,10 +83,10 @@ function resetChecklist() {
 
 /* ===== Навигация, шрифт и тема ===== */
 function showMenu() {
-  document.querySelectorAll('.section-view').forEach(function(el) {
+  document.querySelectorAll('.section-view').forEach(function (el) {
     el.classList.remove('active');
     el.style.display = 'none';
-    Array.from(el.children).forEach(function(child) {
+    Array.from(el.children).forEach(function (child) {
       child.style.display = '';
     });
   });
@@ -98,7 +98,7 @@ function openSection(id) {
   const target = document.getElementById('sec-' + id);
   if (!target) return;
   document.getElementById('menu-view').style.display = 'none';
-  document.querySelectorAll('.section-view').forEach(function(el) {
+  document.querySelectorAll('.section-view').forEach(function (el) {
     el.classList.remove('active');
     el.style.display = 'none';
   });
@@ -106,7 +106,7 @@ function openSection(id) {
   while (parent && parent.classList && !parent.classList.contains('container')) {
     if (parent.classList.contains('section-view')) {
       parent.style.display = 'block';
-      Array.from(parent.children).forEach(function(child) {
+      Array.from(parent.children).forEach(function (child) {
         if (child !== target && !child.contains(target)) {
           child.style.display = 'none';
         }
@@ -114,7 +114,7 @@ function openSection(id) {
     }
     parent = parent.parentElement;
   }
-  Array.from(target.children).forEach(function(child) {
+  Array.from(target.children).forEach(function (child) {
     child.style.display = '';
   });
   target.style.display = 'block';
@@ -243,29 +243,29 @@ function calcFaraid() {
     });
   }
 
-  const totalFixed = shares.reduce(function(acc, s) { return acc + s.fixed; }, 0);
-  const totalAsabaWeight = shares.reduce(function(acc, s) { return acc + s.asabaWeight; }, 0);
+  const totalFixed = shares.reduce(function (acc, s) { return acc + s.fixed; }, 0);
+  const totalAsabaWeight = shares.reduce(function (acc, s) { return acc + s.asabaWeight; }, 0);
 
   if (totalFixed > 1.0001) {
-    shares.forEach(function(s) { s.final = s.fixed / totalFixed; });
+    shares.forEach(function (s) { s.final = s.fixed / totalFixed; });
   } else {
     const residue = Math.max(0, 1 - totalFixed);
     if (totalAsabaWeight > 0) {
-      shares.forEach(function(s) { s.final = s.fixed + (residue * (s.asabaWeight / totalAsabaWeight)); });
+      shares.forEach(function (s) { s.final = s.fixed + (residue * (s.asabaWeight / totalAsabaWeight)); });
     } else if (residue > 0.0001) {
-      const bloodFixedSum = shares.filter(function(s) { return !s.isSpouse; }).reduce(function(acc, s) { return acc + s.fixed; }, 0);
-      shares.forEach(function(s) {
+      const bloodFixedSum = shares.filter(function (s) { return !s.isSpouse; }).reduce(function (acc, s) { return acc + s.fixed; }, 0);
+      shares.forEach(function (s) {
         s.final = (!s.isSpouse && bloodFixedSum > 0) ? (s.fixed + residue * (s.fixed / bloodFixedSum)) : s.fixed;
       });
     } else {
-      shares.forEach(function(s) { s.final = s.fixed; });
+      shares.forEach(function (s) { s.final = s.fixed; });
     }
   }
 
-  const totalDistributed = shares.reduce(function(acc, s) { return acc + s.final; }, 0);
+  const totalDistributed = shares.reduce(function (acc, s) { return acc + s.final; }, 0);
   let html = '<table class="info-table"><tr><th>' + (currentLang === 'ru' ? 'Наследник' : 'Мирасчы') + '</th><th>' + (currentLang === 'ru' ? 'Правило' : 'Кагыйдә') + '</th><th>' + (currentLang === 'ru' ? 'Доля (%)' : 'Өлеш (%)') + '</th>' + (amount > 0 ? '<th>' + (currentLang === 'ru' ? 'Сумма' : 'Сумма') + '</th>' : '') + '</tr>';
 
-  shares.forEach(function(s) {
+  shares.forEach(function (s) {
     const pct = (s.final * 100).toFixed(2).replace(/\.00$/, '');
     const sumStr = amount > 0 ? Math.round(amount * s.final).toLocaleString('ru-RU') : '';
     html += '<tr><td><strong>' + (currentLang === 'ru' ? s.nameRu : s.nameTt) + '</strong></td><td>' + (currentLang === 'ru' ? s.noteRu : s.noteTt) + '</td><td><strong>' + pct + '%</strong></td>' + (amount > 0 ? '<td><strong>' + sumStr + '</strong></td>' : '') + '</tr>';
@@ -283,11 +283,11 @@ function calcFaraid() {
 }
 
 /* ===== Кнопка наверх и запуск ===== */
-window.addEventListener('scroll', function() {
+window.addEventListener('scroll', function () {
   document.getElementById('btn-top').classList.toggle('show', window.scrollY > 300);
 });
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
   document.documentElement.style.setProperty('--base-font', currentFont + 'px');
   if (localStorage.getItem('imamDark') === '1') {
     document.body.classList.add('dark-mode');
@@ -296,7 +296,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function() {
-    navigator.serviceWorker.register('./sw.js').catch(function() {});
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () { });
   });
 }
