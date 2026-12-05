@@ -377,10 +377,32 @@ body.lang-tt span.lang-tt {
   display: none;
 }
 
-/* === ЕДИНЫЙ МАСШТАБ БРОШЮРЫ (КАЛИБРОВКА ПОД ХУТБУ АЛЬ-ХАДЖ) === */
+/* Печать */
 @media print {
 
-  /* Сбрасываем рамки карточек, чтобы страницы делились чисто */
+  header,
+  .controls,
+  .nav-bar,
+  #btn-top,
+  .btn-back,
+  .btn-small,
+  .no-print,
+  #menu-view {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+    padding: 0;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0;
+  }
+
   .card {
     border: none !important;
     box-shadow: none !important;
@@ -390,27 +412,47 @@ body.lang-tt span.lang-tt {
     page-break-inside: auto !important;
   }
 
-  /* 1. Каждый арабский блок — строго на отдельной странице */
-  .arabic,
-  .speech-box[dir="rtl"] {
+  /* Заголовок текста всегда переходит на новую страницу вместе с самим текстом */
+  .card h3 {
     page-break-before: always !important;
     break-before: page !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    font-size: 14pt !important;
+    color: #1b5e20 !important;
+    margin-top: 0 !important;
+    margin-bottom: 6mm !important;
+    padding-bottom: 3mm !important;
+    border-bottom: 1px solid #1b5e20 !important;
+  }
+
+  /* Первый заголовок сразу после названия главы не делает лишний разрыв */
+  .print-chapter-title+.card h3:first-child {
+    page-break-before: auto !important;
+    break-before: auto !important;
+  }
+
+  /* ЕДИНЫЙ ЭТАЛОН ДЛЯ ВСЕХ АРАБСКИХ ТЕКСТОВ (откалибровано под Хутбат аль-хаджа) */
+  .arabic {
     page-break-after: always !important;
     break-after: page !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
 
-    /* Эталонные размеры под Хутбу аль-Хадж на 1 лист А4 */
-    font-size: 16.5pt !important;
-    line-height: 1.8 !important;
+    font-family: "Amiri", "Traditional Arabic", "Scheherazade New", serif !important;
+    font-size: 16pt !important;
+    line-height: 1.85 !important;
+    direction: rtl !important;
+    text-align: right !important;
     background: #ffffff !important;
     border: none !important;
-    padding: 8mm 5mm !important;
+    padding: 4mm 2mm !important;
     margin: 0 !important;
   }
 
-  /* 2. Переводы и пояснения — строго на следующей отдельной странице */
-  .speech-box:not([dir="rtl"]) {
+  /* Переводы и пояснения идут на следующей отдельной странице */
+  .speech-box,
+  .warn-box {
     page-break-before: always !important;
     break-before: page !important;
     page-break-after: always !important;
@@ -422,7 +464,84 @@ body.lang-tt span.lang-tt {
     line-height: 1.55 !important;
     background: #ffffff !important;
     border: none !important;
-    padding: 8mm 5mm !important;
+    padding: 4mm 2mm !important;
     margin: 0 !important;
+  }
+
+  .section-view {
+    display: none !important;
+  }
+
+  .section-view.active {
+    display: block !important;
+  }
+
+  /* Титульный лист и оглавление */
+  body.print-all #print-cover {
+    display: block !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .cover-box {
+    border: 2px solid #1b5e20;
+    border-radius: 12px;
+    padding: 35px 25px;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .cover-bismillah {
+    font-family: "Amiri", "Traditional Arabic", serif;
+    font-size: 1.8em;
+    color: #1b5e20;
+    margin-bottom: 16px;
+  }
+
+  .cover-box h1 {
+    font-size: 2em;
+    color: #1b5e20;
+    margin-bottom: 10px;
+  }
+
+  .cover-sub {
+    font-size: 1em;
+    color: #444;
+    margin-bottom: 25px;
+  }
+
+  .cover-toc {
+    text-align: left;
+    max-width: 480px;
+    margin: 0 auto;
+    border-top: 1px solid #ccc;
+    padding-top: 16px;
+  }
+
+  .cover-toc h3 {
+    color: #1b5e20;
+    margin-bottom: 10px;
+    font-size: 1.15em;
+  }
+
+  .cover-toc ol {
+    padding-left: 22px;
+    font-size: 1em;
+    line-height: 1.75;
+  }
+
+  body.print-all .section-view {
+    display: block !important;
+    page-break-before: always;
+    break-before: page;
+  }
+
+  body.print-all .print-chapter-title {
+    display: block !important;
+    color: #1b5e20;
+    font-size: 1.35em;
+    border-bottom: 2px solid #1b5e20;
+    padding-bottom: 5px;
+    margin-bottom: 12px;
   }
 }
