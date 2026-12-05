@@ -11,6 +11,72 @@
   <link rel="apple-touch-icon" href="icon-512.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
+  <!-- Ваш существующий код в <head> -->
+  <style>
+    /* Базовый контейнер для генерации PDF */
+    .pdf-booklet-mode {
+      width: 680px !important;
+      max-width: 680px !important;
+      margin: 0 auto !important;
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+
+    /* Жёсткое разделение: каждый блок на своей странице */
+    .pdf-booklet-mode .arabic-page,
+    .pdf-booklet-mode .russian-page {
+      page-break-before: always !important;
+      break-before: page !important;
+      page-break-after: always !important;
+      break-after: page !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      padding: 10px 15px !important;
+      box-sizing: border-box !important;
+    }
+
+    .pdf-booklet-mode>div:first-child {
+      page-break-before: auto !important;
+      break-before: auto !important;
+    }
+
+    /* Эталонные параметры арабского текста (откалибровано под Хутбу аль-Хадж) */
+    .pdf-booklet-mode .arabic-page {
+      direction: rtl !important;
+      text-align: right !important;
+      font-size: 19px !important;
+      line-height: 1.85 !important;
+    }
+
+    .pdf-booklet-mode .arabic-page h2 {
+      font-size: 23px !important;
+      text-align: center !important;
+      margin-bottom: 14px !important;
+      padding-bottom: 8px !important;
+      border-bottom: 1px solid #cccccc !important;
+    }
+
+    .pdf-booklet-mode .arabic-page p {
+      margin-bottom: 10px !important;
+    }
+
+    /* Эталонные параметры русского текста */
+    .pdf-booklet-mode .russian-page {
+      direction: ltr !important;
+      text-align: left !important;
+      font-size: 15px !important;
+      line-height: 1.55 !important;
+    }
+
+    .pdf-booklet-mode .russian-page h2 {
+      font-size: 20px !important;
+      margin-bottom: 12px !important;
+      padding-bottom: 8px !important;
+      border-bottom: 1px solid #cccccc !important;
+    }
+  </style>
+</head>
+
 </head>
 
 <body class="lang-ru">
@@ -549,7 +615,7 @@
       <div class="card">
         <h3 data-ru="Хутбат аль-хаджа (Полный текст перед никахом)"
           data-tt="Хөтбәт әл-хаҗә (Никах алдыннан тулы текст)">Хутбат аль-хаджа (Полный текст перед никахом)</h3>
-        <div class="arabic">
+        <div class="speech-box arabic-page" dir="rtl" lang="ar">
           إِنَّ الْحَمْدَ لِلَّهِ نَحْمَدُهُ وَنَسْتَعِينُهُ وَنَسْتَغْفِرُهُ، وَنَعُوذُ بِاللَّهِ مِنْ شُرُورِ
           أَنْفُسِنَا وَمِنْ سَيِّئَاتِ أَعْمَالِنَا، مَنْ يَهْدِهِ اللَّهُ فَلَا مُضِلَّ لَهُ، وَمَنْ يُضْلِلْ فَلَا
           هَادِيَ لَهُ، وَأَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ
@@ -567,7 +633,7 @@
           ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَقُولُوا قَوْلًا سَدِيدًا * يُصْلِحْ لَكُمْ أَعْمَالَكُمْ
           وَيَغْفِرْ لَكُمْ ذُنُوبَكُمْ وَمَنْ يُطِعِ اللَّهَ وَرَسُولَهُ فَقَدْ فَازَ فَوْزًا عَظِيمًا﴾
         </div>
-        <div class="speech-box lang-ru">
+        <div class="speech-box russian-page">
           <span class="lang-label">Смысловой перевод (Русский)</span>
           Поистине, вся хвала принадлежит Аллаху! Мы восхваляем Его, просим у Него помощи и прощения, и прибегаем к
           защите Аллаха от зла наших душ и от дурных наших дел. Кого Аллах наставит на прямой путь, того никто не
@@ -585,7 +651,7 @@
           простит вам ваши грехи. А кто повинуется Аллаху и Его Посланнику, тот уже достиг великого успеха»
           (33:70–71).
         </div>
-        <div class="speech-box lang-tt">
+        <div class="speech-box russian-page" lang="tt">
           <span class="lang-label">Мәгънәви тәрҗемә (Татарча)</span>
           Хакыйкатьтә, барча мактау Аллаһка хас! Без Аны мактыйбыз, Аннан ярдәм һәм ярлыкау сорыйбыз, нәфесләребезнең
           явызлыгыннан һәм начар гамәлләребездән Аллаһка сыенабыз. Аллаһ кемне туры юлга күндерсә — аны беркем дә
@@ -1684,6 +1750,32 @@
       <button id="btn-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
       <script src="app.js"></script>
+      <!-- Если библиотека html2pdf ещё не подключена, оставьте эту строку: -->
+      <script src="https://cloudflare.com"></script>
+
+      <script>
+        function downloadPDF() {
+          const element = document.querySelector('#app') || document.body;
+          const hiddenEls = document.querySelectorAll('.no-print');
+
+          hiddenEls.forEach(el => el.style.display = 'none');
+          element.classList.add('pdf-booklet-mode');
+
+          const options = {
+            margin:,
+            filename: 'hajj-booklet.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, windowWidth: 720 },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+            pagebreak: { mode: ['css', 'legacy'] }
+          };
+
+          html2pdf().set(options).from(element).save().then(() => {
+            element.classList.remove('pdf-booklet-mode');
+            hiddenEls.forEach(el => el.style.display = '');
+          });
+        }
+      </script>
 </body>
 
 </html>
