@@ -377,279 +377,52 @@ body.lang-tt span.lang-tt {
   display: none;
 }
 
-/* Уменьшаем стандартные поля листа для всех форматов */
-@page {
-  margin: 5mm;
-}
-
-/* Печать */
+/* === ЕДИНЫЙ МАСШТАБ БРОШЮРЫ (КАЛИБРОВКА ПОД ХУТБУ АЛЬ-ХАДЖ) === */
 @media print {
 
-  header,
-  .controls,
-  .nav-bar,
-  #btn-top,
-  .btn-back,
-  .btn-small,
-  .no-print,
-  #menu-view {
-    display: none !important;
-  }
-
-  body {
-    background: #fff !important;
-    color: #000 !important;
-    font-size: 11pt;
-    padding: 0;
-  }
-
-  .container {
-    max-width: 100%;
-    padding: 0;
-  }
-
+  /* Сбрасываем рамки карточек, чтобы страницы делились чисто */
   .card {
-    border: 1px solid #bbb;
-    box-shadow: none;
-    break-inside: avoid;
-    page-break-inside: avoid;
-    margin-bottom: 12px;
-    padding: 12px;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
   }
 
-  /* Не рвём пополам арабский текст, блоки перевода, предупреждения и пункты списков */
-  .arabic {
-    background: #f5f5f5 !important;
-    border: 1px solid #ddd;
-    font-size: 1.35em;
-    line-height: 1.75;
-    break-inside: avoid !important;
+  /* 1. Каждый арабский блок — строго на отдельной странице */
+  .arabic,
+  .speech-box[dir="rtl"] {
+    page-break-before: always !important;
+    break-before: page !important;
+    page-break-after: always !important;
+    break-after: page !important;
     page-break-inside: avoid !important;
-  }
-
-
-  .speech-box,
-  .warn-box {
-    background: #fafafa !important;
-    border-color: #ccc;
-  }
-
-  .section-view {
-    display: none !important;
-  }
-
-  .section-view.active {
-    display: block !important;
-  }
-
-  /* Титульный лист и оглавление */
-  body.print-all #print-cover {
-    display: block !important;
-    page-break-after: always;
-    break-after: page;
-  }
-
-  .cover-box {
-    border: 2px solid #1b5e20;
-    border-radius: 12px;
-    padding: 35px 25px;
-    text-align: center;
-    margin-top: 10px;
-  }
-
-  .cover-bismillah {
-    font-family: "Amiri", "Traditional Arabic", serif;
-    font-size: 1.8em;
-    color: #1b5e20;
-    margin-bottom: 16px;
-  }
-
-  .cover-box h1 {
-    font-size: 2em;
-    color: #1b5e20;
-    margin-bottom: 10px;
-  }
-
-  .cover-sub {
-    font-size: 1em;
-    color: #444;
-    margin-bottom: 25px;
-  }
-
-  .cover-toc {
-    text-align: left;
-    max-width: 480px;
-    margin: 0 auto;
-    border-top: 1px solid #ccc;
-    padding-top: 16px;
-  }
-
-  .cover-toc h3 {
-    color: #1b5e20;
-    margin-bottom: 10px;
-    font-size: 1.15em;
-  }
-
-  .cover-toc ol {
-    padding-left: 22px;
-    font-size: 1em;
-    line-height: 1.75;
-  }
-
-  body.print-all .section-view {
-    display: block !important;
-    page-break-before: always;
-    break-before: page;
-  }
-
-  body.print-all .print-chapter-title {
-    display: block !important;
-    color: #1b5e20;
-    font-size: 1.35em;
-    border-bottom: 2px solid #1b5e20;
-    padding-bottom: 5px;
-    margin-bottom: 12px;
-  }
-}
-
-/* Автоподстройка под формат А5 (ширина 148 мм) и меньше */
-@media print and (max-width: 160mm) {
-  body {
-    font-size: 9.5pt;
-    line-height: 1.45;
-  }
-
-  /* Разрешаем длинным карточкам переноситься на следующую страницу без пустых дыр */
-  .card {
-    break-inside: auto;
-    page-break-inside: auto;
-    padding: 9px;
-    margin-bottom: 9px;
-  }
-
-  .card h3 {
-    break-after: avoid;
-    page-break-after: avoid;
-    font-size: 1.05em;
-    margin-bottom: 8px;
-  }
-
-  .arabic {
-    font-size: 1.25em;
-    line-height: 1.65;
-    padding: 10px;
-  }
-
-  .speech-box,
-  .warn-box {
-    padding: 9px;
-    margin-top: 8px;
-  }
-
-  .info-table th,
-  .info-table td {
-    padding: 6px 8px;
-    font-size: 0.9em;
-  }
-
-  .cover-box {
-    padding: 20px 15px;
-    margin-top: 0;
-  }
-
-  .cover-bismillah {
-    font-size: 1.4em;
-    margin-bottom: 10px;
-  }
-
-  .cover-box h1 {
-    font-size: 1.5em;
-  }
-
-  .cover-sub {
-    font-size: 0.9em;
-    margin-bottom: 15px;
-  }
-
-  .cover-toc ol {
-    line-height: 1.5;
-    font-size: 0.92em;
-  }
-}
-
-/* Автоподстройка под японскую открытку / карманный формат (ширина ~100 мм) */
-@media print and (max-width: 115mm) {
-  body {
-    font-size: 8pt;
-    line-height: 1.35;
-  }
-
-  .card {
-    padding: 6px;
-    margin-bottom: 6px;
-    border-radius: 6px;
-  }
-
-  .arabic {
-    font-size: 1.05em;
-    line-height: 1.42;
-    padding: 5px 7px;
-    margin: 5px 0;
     break-inside: avoid !important;
+
+    /* Эталонные размеры под Хутбу аль-Хадж на 1 лист А4 */
+    font-size: 16.5pt !important;
+    line-height: 1.8 !important;
+    background: #ffffff !important;
+    border: none !important;
+    padding: 8mm 5mm !important;
+    margin: 0 !important;
+  }
+
+  /* 2. Переводы и пояснения — строго на следующей отдельной странице */
+  .speech-box:not([dir="rtl"]) {
+    page-break-before: always !important;
+    break-before: page !important;
+    page-break-after: always !important;
+    break-after: page !important;
     page-break-inside: avoid !important;
-  }
+    break-inside: avoid !important;
 
-  .speech-box,
-  .warn-box {
-    padding: 6px;
-    margin-top: 6px;
-  }
-
-  ul.steps {
-    padding-left: 14px;
-  }
-
-  ul.steps li {
-    margin-bottom: 5px;
-  }
-
-  .info-table th,
-  .info-table td {
-    padding: 4px 5px;
-    font-size: 0.85em;
-  }
-
-  .cover-box {
-    padding: 12px 10px;
-  }
-
-  .cover-bismillah {
-    font-size: 1.2em;
-    margin-bottom: 6px;
-  }
-
-  .cover-box h1 {
-    font-size: 1.25em;
-    margin-bottom: 6px;
-  }
-
-  .cover-sub {
-    font-size: 0.82em;
-    margin-bottom: 10px;
-  }
-
-  .cover-toc {
-    padding-top: 8px;
-  }
-
-  .cover-toc ol {
-    padding-left: 16px;
-    line-height: 1.35;
-    font-size: 0.82em;
-  }
-
-  body.print-all .print-chapter-title {
-    font-size: 1.15em;
-    margin-bottom: 8px;
+    font-size: 12pt !important;
+    line-height: 1.55 !important;
+    background: #ffffff !important;
+    border: none !important;
+    padding: 8mm 5mm !important;
+    margin: 0 !important;
   }
 }
