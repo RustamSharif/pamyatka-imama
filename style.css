@@ -377,6 +377,11 @@ body.lang-tt span.lang-tt {
   display: none;
 }
 
+/* Уменьшаем стандартные поля листа для всех форматов */
+@page {
+  margin: 8mm;
+}
+
 /* Печать */
 @media print {
 
@@ -416,6 +421,7 @@ body.lang-tt span.lang-tt {
     background: #f5f5f5 !important;
     border: 1px solid #ddd;
     font-size: 1.35em;
+    line-height: 1.75;
   }
 
   .speech-box,
@@ -432,7 +438,7 @@ body.lang-tt span.lang-tt {
     display: block !important;
   }
 
-  /* Режим печати всего справочника */
+  /* Титульный лист и оглавление */
   body.print-all #print-cover {
     display: block !important;
     page-break-after: always;
@@ -442,29 +448,28 @@ body.lang-tt span.lang-tt {
   .cover-box {
     border: 2px solid #1b5e20;
     border-radius: 12px;
-    padding: 40px 30px;
+    padding: 35px 25px;
     text-align: center;
-    margin-top: 20px;
+    margin-top: 10px;
   }
 
   .cover-bismillah {
     font-family: "Amiri", "Traditional Arabic", serif;
     font-size: 1.8em;
     color: #1b5e20;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
 
   .cover-box h1 {
-    font-size: 2.2em;
+    font-size: 2em;
     color: #1b5e20;
     margin-bottom: 10px;
-    letter-spacing: 1px;
   }
 
   .cover-sub {
-    font-size: 1.05em;
+    font-size: 1em;
     color: #444;
-    margin-bottom: 35px;
+    margin-bottom: 25px;
   }
 
   .cover-toc {
@@ -472,19 +477,19 @@ body.lang-tt span.lang-tt {
     max-width: 480px;
     margin: 0 auto;
     border-top: 1px solid #ccc;
-    padding-top: 20px;
+    padding-top: 16px;
   }
 
   .cover-toc h3 {
     color: #1b5e20;
-    margin-bottom: 12px;
-    font-size: 1.2em;
+    margin-bottom: 10px;
+    font-size: 1.15em;
   }
 
   .cover-toc ol {
     padding-left: 22px;
-    font-size: 1.05em;
-    line-height: 1.9;
+    font-size: 1em;
+    line-height: 1.75;
   }
 
   body.print-all .section-view {
@@ -496,9 +501,149 @@ body.lang-tt span.lang-tt {
   body.print-all .print-chapter-title {
     display: block !important;
     color: #1b5e20;
-    font-size: 1.4em;
+    font-size: 1.35em;
     border-bottom: 2px solid #1b5e20;
-    padding-bottom: 6px;
-    margin-bottom: 14px;
+    padding-bottom: 5px;
+    margin-bottom: 12px;
+  }
+}
+
+/* Автоподстройка под формат А5 (ширина 148 мм) и меньше */
+@media print and (max-width: 160mm) {
+  body {
+    font-size: 9.5pt;
+    line-height: 1.45;
+  }
+
+  /* Разрешаем длинным карточкам переноситься на следующую страницу без пустых дыр */
+  .card {
+    break-inside: auto;
+    page-break-inside: auto;
+    padding: 9px;
+    margin-bottom: 9px;
+  }
+
+  .card h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+    font-size: 1.05em;
+    margin-bottom: 8px;
+  }
+
+  .arabic {
+    font-size: 1.25em;
+    line-height: 1.65;
+    padding: 10px;
+  }
+
+  .speech-box,
+  .warn-box {
+    padding: 9px;
+    margin-top: 8px;
+  }
+
+  .info-table th,
+  .info-table td {
+    padding: 6px 8px;
+    font-size: 0.9em;
+  }
+
+  .cover-box {
+    padding: 20px 15px;
+    margin-top: 0;
+  }
+
+  .cover-bismillah {
+    font-size: 1.4em;
+    margin-bottom: 10px;
+  }
+
+  .cover-box h1 {
+    font-size: 1.5em;
+  }
+
+  .cover-sub {
+    font-size: 0.9em;
+    margin-bottom: 15px;
+  }
+
+  .cover-toc ol {
+    line-height: 1.5;
+    font-size: 0.92em;
+  }
+}
+
+/* Автоподстройка под японскую открытку / карманный формат (ширина ~100 мм) */
+@media print and (max-width: 115mm) {
+  body {
+    font-size: 8pt;
+    line-height: 1.35;
+  }
+
+  .card {
+    padding: 6px;
+    margin-bottom: 6px;
+    border-radius: 6px;
+  }
+
+  .arabic {
+    font-size: 1.15em;
+    line-height: 1.55;
+    padding: 7px;
+    margin: 6px 0;
+  }
+
+  .speech-box,
+  .warn-box {
+    padding: 6px;
+    margin-top: 6px;
+  }
+
+  ul.steps {
+    padding-left: 14px;
+  }
+
+  ul.steps li {
+    margin-bottom: 5px;
+  }
+
+  .info-table th,
+  .info-table td {
+    padding: 4px 5px;
+    font-size: 0.85em;
+  }
+
+  .cover-box {
+    padding: 12px 10px;
+  }
+
+  .cover-bismillah {
+    font-size: 1.2em;
+    margin-bottom: 6px;
+  }
+
+  .cover-box h1 {
+    font-size: 1.25em;
+    margin-bottom: 6px;
+  }
+
+  .cover-sub {
+    font-size: 0.82em;
+    margin-bottom: 10px;
+  }
+
+  .cover-toc {
+    padding-top: 8px;
+  }
+
+  .cover-toc ol {
+    padding-left: 16px;
+    line-height: 1.35;
+    font-size: 0.82em;
+  }
+
+  body.print-all .print-chapter-title {
+    font-size: 1.15em;
+    margin-bottom: 8px;
   }
 }
