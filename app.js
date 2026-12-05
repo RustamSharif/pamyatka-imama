@@ -300,3 +300,12 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(function () { });
   });
 }
+
+/* ===== Печать всего справочника в один PDF ===== */
+function printAll() {
+  document.body.classList.add('print-all');
+  window.print();
+  setTimeout(function () {
+    document.body.classList.remove('print-all');
+  }, 500);
+}

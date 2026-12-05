@@ -27,7 +27,11 @@ body.dark-mode {
   --warn-border: #ffb300;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -46,7 +50,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -69,8 +73,8 @@ header {
 }
 
 .btn-ctrl {
-  background: rgba(255,255,255,0.2);
-  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
   color: #fff;
   padding: 6px 10px;
   border-radius: 6px;
@@ -105,11 +109,13 @@ header {
   border-radius: 10px;
   padding: 18px;
   cursor: pointer;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
   transition: transform 0.1s;
 }
 
-.menu-card:active { transform: scale(0.98); }
+.menu-card:active {
+  transform: scale(0.98);
+}
 
 .menu-card h2 {
   font-size: 1.2em;
@@ -122,10 +128,17 @@ header {
   color: var(--muted);
 }
 
-.badge { display: none; }
+.badge {
+  display: none;
+}
 
-.section-view { display: none; }
-.section-view.active { display: block; }
+.section-view {
+  display: none;
+}
+
+.section-view.active {
+  display: block;
+}
 
 .nav-bar {
   display: flex;
@@ -207,7 +220,9 @@ header {
   font-size: 0.94em;
 }
 
-.checklist-item:last-child { border-bottom: none; }
+.checklist-item:last-child {
+  border-bottom: none;
+}
 
 .checklist-item input[type="checkbox"] {
   width: 20px;
@@ -234,8 +249,13 @@ header {
   display: block;
 }
 
-ul.steps { padding-left: 20px; }
-ul.steps li { margin-bottom: 8px; }
+ul.steps {
+  padding-left: 20px;
+}
+
+ul.steps li {
+  margin-bottom: 8px;
+}
 
 .info-table {
   width: 100%;
@@ -244,7 +264,8 @@ ul.steps li { margin-bottom: 8px; }
   font-size: 0.94em;
 }
 
-.info-table th, .info-table td {
+.info-table th,
+.info-table td {
   border: 1px solid var(--border);
   padding: 10px 12px;
   text-align: left;
@@ -258,12 +279,31 @@ ul.steps li { margin-bottom: 8px; }
 }
 
 /* Языковые блоки (с защитой body) */
-:not(body).lang-ru, :not(body).lang-tt { display: none; }
-body.lang-ru :not(body).lang-ru { display: block; }
-body.lang-tt :not(body).lang-tt { display: block; }
-span.lang-ru, span.lang-tt { display: none; }
-body.lang-ru span.lang-ru { display: inline; }
-body.lang-tt span.lang-tt { display: inline; }
+:not(body).lang-ru,
+:not(body).lang-tt {
+  display: none;
+}
+
+body.lang-ru :not(body).lang-ru {
+  display: block;
+}
+
+body.lang-tt :not(body).lang-tt {
+  display: block;
+}
+
+span.lang-ru,
+span.lang-tt {
+  display: none;
+}
+
+body.lang-ru span.lang-ru {
+  display: inline;
+}
+
+body.lang-tt span.lang-tt {
+  display: inline;
+}
 
 /* Калькулятор Фараида */
 .faraid-grid {
@@ -284,7 +324,8 @@ body.lang-tt span.lang-tt { display: inline; }
   font-size: 0.92em;
 }
 
-.faraid-field input[type="number"], .faraid-field select {
+.faraid-field input[type="number"],
+.faraid-field select {
   padding: 8px;
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -321,21 +362,143 @@ body.lang-tt span.lang-tt { display: inline; }
   border: none;
   font-size: 1.4em;
   cursor: pointer;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
   display: none;
   z-index: 200;
 }
 
-#btn-top.show { display: block; }
+#btn-top.show {
+  display: block;
+}
+
+/* Элементы только для печати */
+.print-only,
+.print-chapter-title {
+  display: none;
+}
 
 /* Печать */
 @media print {
-  header, .controls, .nav-bar, #btn-top, .btn-back, .btn-small, .no-print { display: none !important; }
-  body { background: #fff !important; color: #000 !important; font-size: 11pt; padding: 0; }
-  .container { max-width: 100%; padding: 0; }
-  .card { border: 1px solid #bbb; box-shadow: none; break-inside: avoid; page-break-inside: avoid; margin-bottom: 12px; padding: 12px; }
-  .arabic { background: #f5f5f5 !important; border: 1px solid #ddd; font-size: 1.35em; }
-  .speech-box, .warn-box { background: #fafafa !important; border-color: #ccc; }
-  .section-view { display: none !important; }
-  .section-view.active { display: block !important; }
+
+  header,
+  .controls,
+  .nav-bar,
+  #btn-top,
+  .btn-back,
+  .btn-small,
+  .no-print,
+  #menu-view {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+    padding: 0;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .card {
+    border: 1px solid #bbb;
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 12px;
+    padding: 12px;
+  }
+
+  .arabic {
+    background: #f5f5f5 !important;
+    border: 1px solid #ddd;
+    font-size: 1.35em;
+  }
+
+  .speech-box,
+  .warn-box {
+    background: #fafafa !important;
+    border-color: #ccc;
+  }
+
+  .section-view {
+    display: none !important;
+  }
+
+  .section-view.active {
+    display: block !important;
+  }
+
+  /* Режим печати всего справочника */
+  body.print-all #print-cover {
+    display: block !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .cover-box {
+    border: 2px solid #1b5e20;
+    border-radius: 12px;
+    padding: 40px 30px;
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .cover-bismillah {
+    font-family: "Amiri", "Traditional Arabic", serif;
+    font-size: 1.8em;
+    color: #1b5e20;
+    margin-bottom: 20px;
+  }
+
+  .cover-box h1 {
+    font-size: 2.2em;
+    color: #1b5e20;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+
+  .cover-sub {
+    font-size: 1.05em;
+    color: #444;
+    margin-bottom: 35px;
+  }
+
+  .cover-toc {
+    text-align: left;
+    max-width: 480px;
+    margin: 0 auto;
+    border-top: 1px solid #ccc;
+    padding-top: 20px;
+  }
+
+  .cover-toc h3 {
+    color: #1b5e20;
+    margin-bottom: 12px;
+    font-size: 1.2em;
+  }
+
+  .cover-toc ol {
+    padding-left: 22px;
+    font-size: 1.05em;
+    line-height: 1.9;
+  }
+
+  body.print-all .section-view {
+    display: block !important;
+    page-break-before: always;
+    break-before: page;
+  }
+
+  body.print-all .print-chapter-title {
+    display: block !important;
+    color: #1b5e20;
+    font-size: 1.4em;
+    border-bottom: 2px solid #1b5e20;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+  }
 }
