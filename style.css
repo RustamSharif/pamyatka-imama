@@ -89,7 +89,9 @@ header {
   border-color: #fff;
 }
 
-.container {
+.container,
+#menu-view,
+.section-view {
   max-width: 900px;
   margin: 0 auto;
   padding: 16px 20px 40px;
