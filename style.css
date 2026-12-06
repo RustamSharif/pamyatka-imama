@@ -377,7 +377,7 @@ body.lang-tt span.lang-tt {
   display: none;
 }
 
-/* Печать */
+/* Печать открытого раздела */
 @media print {
 
   header,
@@ -387,13 +387,15 @@ body.lang-tt span.lang-tt {
   .btn-back,
   .btn-small,
   .no-print,
-  #menu-view {
+  #menu-view,
+  #print-cover,
+  .print-chapter-title {
     display: none !important;
   }
 
   body {
-    background: #fff !important;
-    color: #000 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
     font-size: 11pt;
     padding: 0;
   }
@@ -401,6 +403,15 @@ body.lang-tt span.lang-tt {
   .container {
     max-width: 100%;
     padding: 0;
+  }
+
+  /* Печатается только тот раздел, который сейчас открыт на экране */
+  .section-view {
+    display: none !important;
+  }
+
+  .section-view.active {
+    display: block !important;
   }
 
   .card {
@@ -426,8 +437,8 @@ body.lang-tt span.lang-tt {
     border-bottom: 1px solid #1b5e20 !important;
   }
 
-  /* Первый заголовок сразу после названия главы не делает лишний разрыв */
-  .print-chapter-title+.card h3:first-child {
+  /* Самый первый заголовок открытого раздела не создаёт пустой лист в начале */
+  .section-view.active>.card:first-of-type h3:first-child {
     page-break-before: auto !important;
     break-before: auto !important;
   }
@@ -450,7 +461,7 @@ body.lang-tt span.lang-tt {
     margin: 0 !important;
   }
 
-  /* Переводы и пояснения идут на следующей отдельной странице */
+  /* Переводы и памятки идут на следующей отдельной странице */
   .speech-box,
   .warn-box {
     page-break-before: always !important;
@@ -466,82 +477,5 @@ body.lang-tt span.lang-tt {
     border: none !important;
     padding: 4mm 2mm !important;
     margin: 0 !important;
-  }
-
-  .section-view {
-    display: none !important;
-  }
-
-  .section-view.active {
-    display: block !important;
-  }
-
-  /* Титульный лист и оглавление */
-  body.print-all #print-cover {
-    display: block !important;
-    page-break-after: always;
-    break-after: page;
-  }
-
-  .cover-box {
-    border: 2px solid #1b5e20;
-    border-radius: 12px;
-    padding: 35px 25px;
-    text-align: center;
-    margin-top: 10px;
-  }
-
-  .cover-bismillah {
-    font-family: "Amiri", "Traditional Arabic", serif;
-    font-size: 1.8em;
-    color: #1b5e20;
-    margin-bottom: 16px;
-  }
-
-  .cover-box h1 {
-    font-size: 2em;
-    color: #1b5e20;
-    margin-bottom: 10px;
-  }
-
-  .cover-sub {
-    font-size: 1em;
-    color: #444;
-    margin-bottom: 25px;
-  }
-
-  .cover-toc {
-    text-align: left;
-    max-width: 480px;
-    margin: 0 auto;
-    border-top: 1px solid #ccc;
-    padding-top: 16px;
-  }
-
-  .cover-toc h3 {
-    color: #1b5e20;
-    margin-bottom: 10px;
-    font-size: 1.15em;
-  }
-
-  .cover-toc ol {
-    padding-left: 22px;
-    font-size: 1em;
-    line-height: 1.75;
-  }
-
-  body.print-all .section-view {
-    display: block !important;
-    page-break-before: always;
-    break-before: page;
-  }
-
-  body.print-all .print-chapter-title {
-    display: block !important;
-    color: #1b5e20;
-    font-size: 1.35em;
-    border-bottom: 2px solid #1b5e20;
-    padding-bottom: 5px;
-    margin-bottom: 12px;
   }
 }
