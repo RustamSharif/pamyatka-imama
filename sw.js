@@ -1,4 +1,4 @@
-const CACHE_NAME = 'imam-guide-v3.6';
+const CACHE_NAME = 'imam-guide-v6.1';
 const ASSETS = [
   './',
   './index.html',
