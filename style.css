@@ -191,14 +191,15 @@ header {
 .arabic {
   font-family: "Amiri", "Traditional Arabic", "Scheherazade New", serif;
   font-size: 1.55em;
-  line-height: 1.9;
+  line-height: 2.1;
   direction: rtl;
   text-align: right;
-  background: var(--primary-light);
-  padding: 14px 16px;
+  background: #f4f8f4;
+  /* стандартный светло-зелёный фон, как в хутбе джума */
+  border-right: 4px solid #2e7d32;
+  padding: 16px 18px;
   border-radius: 8px;
   margin: 12px 0;
-  color: var(--text);
 }
 
 .warn-box {
