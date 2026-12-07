@@ -434,14 +434,14 @@ body.lang-tt span.lang-tt {
     margin: 0 !important;
   }
 
-  /* Принудительно скрываем все неактивные разделы и показываем только активный */
-  .section-view:not(.active),
-  div[id^="sec-"]:not(.active) {
+    /* Показываем при печати тот раздел, которому JS задал display: block, или у которого есть класс .active */
+  .section-view {
     display: none !important;
   }
 
   .section-view.active,
-  div[id^="sec-"].active {
+  .section-view[style*="display: block"],
+  .section-view[style*="display:block"] {
     display: block !important;
     visibility: visible !important;
     opacity: 1 !important;
@@ -450,7 +450,6 @@ body.lang-tt span.lang-tt {
     height: auto !important;
     overflow: visible !important;
   }
-
 
   /* Сохраняем фильтрацию выбранного языка при печати */
   body.lang-ru .lang-tt,

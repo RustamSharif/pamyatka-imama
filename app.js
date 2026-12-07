@@ -300,3 +300,14 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(function () { });
   });
 }
+// Синхронизация активного раздела перед вызовом печати
+window.addEventListener('beforeprint', function () {
+  document.querySelectorAll('.section-view').forEach(function (sec) {
+    const isVisible = window.getComputedStyle(sec).display !== 'none';
+    if (isVisible) {
+      sec.classList.add('active');
+    } else {
+      sec.classList.remove('active');
+    }
+  });
+});
