@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pamyatka-imama-v7.1.2';
+const CACHE_NAME = 'pamyatka-imama-v7.2';
 const ASSETS = [
   './',
   './index.html',
