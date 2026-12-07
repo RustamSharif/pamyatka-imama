@@ -394,9 +394,15 @@ body.lang-tt span.lang-tt {
   display: none;
 }
 
-/* Печать открытого раздела без пустых листов и лишних разрывов */
+/* =========================================================
+   ПЕЧАТЬ ОТКРЫТОГО РАЗДЕЛА (БЕЗ ПУСТЫХ ЛИСТОВ И РАЗРЫВОВ)
+   ========================================================= */
 @media print {
+  @page {
+    margin: 12mm 14mm;
+  }
 
+  /* Скрываем шапку, кнопки управления, меню и кнопку «Наверх» */
   header,
   .controls,
   .nav-bar,
@@ -405,64 +411,96 @@ body.lang-tt span.lang-tt {
   .btn-small,
   .no-print,
   #menu-view,
-  #print-cover,
-  .print-chapter-title {
+  #print-cover {
     display: none !important;
   }
 
+  /* Базовые настройки страницы */
+  html,
   body {
     background: #ffffff !important;
     color: #000000 !important;
-    font-size: 11pt;
+    font-size: 11pt !important;
+    line-height: 1.45 !important;
     padding: 0 !important;
     margin: 0 !important;
+    width: 100% !important;
   }
 
-  .container,
-  .section-view,
-  [id^="section-"] {
+  .container {
     max-width: 100% !important;
     width: 100% !important;
     padding: 0 !important;
     margin: 0 !important;
   }
 
-  /* Скрываем только неактивные разделы (работает для всех 9 разделов) */
+  /* Скрываем все неактивные разделы (работает для всех 9 разделов) */
   .section-view:not(.active),
-  [id^="section-"]:not(.active) {
+  [id^="sec-"]:not(.active) {
     display: none !important;
   }
 
   .section-view.active,
-  [id^="section-"].active {
+  [id^="sec-"].active {
     display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
-  .card {
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 0 8mm 0 !important;
+  /* Сохраняем фильтрацию выбранного языка при печати */
+  body.lang-ru .lang-tt,
+  body.lang-tt .lang-ru {
+    display: none !important;
+  }
+
+  /* Заголовок самого раздела вверху первой страницы */
+  .print-chapter-title {
+    display: block !important;
+    font-size: 15pt !important;
+    font-weight: bold !important;
+    color: #1b5e20 !important;
+    text-align: center !important;
     margin: 0 0 6mm 0 !important;
-    border-bottom: 1px solid #dddddd !important;
-    break-inside: auto !important;
-    page-break-inside: auto !important;
+    padding-bottom: 2mm !important;
+    border-bottom: 2px solid #1b5e20 !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
   }
 
-  /* Заголовок не отрывается от своего текста, но НЕ уходит на пустой лист */
+  /* Карточки идут плотно друг за другом без пустых страниц */
+  .card {
+    background: #ffffff !important;
+    border: none !important;
+    border-bottom: 1px solid #cccccc !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 0 5mm 0 !important;
+    margin: 0 0 5mm 0 !important;
+    page-break-before: auto !important;
+    break-before: auto !important;
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+  }
+
+  .card:last-of-type {
+    border-bottom: none !important;
+  }
+
+  /* Заголовок карточки не отрывается от текста под ним */
   .card h3 {
     page-break-before: auto !important;
     break-before: auto !important;
     page-break-after: avoid !important;
     break-after: avoid !important;
-    font-size: 13pt !important;
+    font-size: 12.5pt !important;
     color: #1b5e20 !important;
-    margin-top: 0 !important;
-    margin-bottom: 3mm !important;
-    padding-bottom: 2mm !important;
+    margin: 0 0 2.5mm 0 !important;
+    padding-bottom: 1.5mm !important;
     border-bottom: 1px solid #1b5e20 !important;
   }
 
-  /* Арабский текст не рвётся посреди абзаца, но идёт плотно без пустых страниц */
+  /* Арабский текст не рвётся пополам, но не создаёт пустых листов */
   .arabic {
     page-break-before: auto !important;
     break-before: auto !important;
@@ -477,26 +515,68 @@ body.lang-tt span.lang-tt {
     direction: rtl !important;
     text-align: right !important;
     background: #ffffff !important;
+    color: #000000 !important;
     border: none !important;
     padding: 2mm 0 !important;
     margin: 2mm 0 !important;
   }
 
-  /* Переводы и памятки идут следом без пустых листов */
+  /* Текстовые блоки, переводы и предупреждения */
   .speech-box,
   .warn-box {
     page-break-before: auto !important;
     break-before: auto !important;
     page-break-after: auto !important;
     break-after: auto !important;
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+
+    font-size: 10.5pt !important;
+    line-height: 1.45 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    padding: 1.5mm 0 !important;
+    margin: 1.5mm 0 !important;
+  }
+
+  .lang-label {
+    display: block !important;
+    font-weight: bold !important;
+    color: #444444 !important;
+    margin-bottom: 1mm !important;
+  }
+
+  /* Списки и абзацы не разрываются посередине строки */
+  ul,
+  ol {
+    margin: 1.5mm 0 1.5mm 5mm !important;
+    padding: 0 !important;
+  }
+
+  li,
+  p {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
+    margin-bottom: 1.5mm !important;
+  }
 
-    font-size: 11pt !important;
-    line-height: 1.5 !important;
-    background: #ffffff !important;
-    border: none !important;
-    padding: 2mm 0 !important;
+  /* Таблицы (для раздела Фараид) */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
     margin: 2mm 0 !important;
+  }
+
+  th,
+  td {
+    border: 1px solid #999999 !important;
+    padding: 1.5mm 2mm !important;
+    font-size: 10pt !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
   }
 }

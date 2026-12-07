@@ -1,4 +1,4 @@
-const CACHE_NAME = 'imam-guide-v6.95';
+const CACHE_NAME = 'imam-guide-v6.96';
 const ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,6 @@ const ASSETS = [
   './manifest.json',
   './icon-512.png'
 ];
-
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
