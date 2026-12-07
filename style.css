@@ -394,7 +394,7 @@ body.lang-tt span.lang-tt {
   display: none;
 }
 
-/* Печать открытого раздела */
+/* Печать открытого раздела без пустых листов и лишних разрывов */
 @media print {
 
   header,
@@ -414,85 +414,89 @@ body.lang-tt span.lang-tt {
     background: #ffffff !important;
     color: #000000 !important;
     font-size: 11pt;
-    padding: 0;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
-  .container {
-    max-width: 100%;
-    padding: 0;
+  .container,
+  .section-view,
+  [id^="section-"] {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
-  /* Печатается только тот раздел, который сейчас открыт на экране */
-  .section-view {
+  /* Скрываем только неактивные разделы (работает для всех 9 разделов) */
+  .section-view:not(.active),
+  [id^="section-"]:not(.active) {
     display: none !important;
   }
 
-  .section-view.active {
+  .section-view.active,
+  [id^="section-"].active {
     display: block !important;
   }
 
   .card {
     border: none !important;
     box-shadow: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
+    padding: 0 0 8mm 0 !important;
+    margin: 0 0 6mm 0 !important;
+    border-bottom: 1px solid #dddddd !important;
     break-inside: auto !important;
     page-break-inside: auto !important;
   }
 
-  /* Заголовок текста всегда переходит на новую страницу вместе с самим текстом */
+  /* Заголовок не отрывается от своего текста, но НЕ уходит на пустой лист */
   .card h3 {
-    page-break-before: always !important;
-    break-before: page !important;
+    page-break-before: auto !important;
+    break-before: auto !important;
     page-break-after: avoid !important;
     break-after: avoid !important;
-    font-size: 14pt !important;
+    font-size: 13pt !important;
     color: #1b5e20 !important;
     margin-top: 0 !important;
-    margin-bottom: 6mm !important;
-    padding-bottom: 3mm !important;
+    margin-bottom: 3mm !important;
+    padding-bottom: 2mm !important;
     border-bottom: 1px solid #1b5e20 !important;
   }
 
-  /* Самый первый заголовок открытого раздела не создаёт пустой лист в начале */
-  .section-view.active>.card:first-of-type h3:first-child {
+  /* Арабский текст не рвётся посреди абзаца, но идёт плотно без пустых страниц */
+  .arabic {
     page-break-before: auto !important;
     break-before: auto !important;
-  }
-
-  /* ЕДИНЫЙ ЭТАЛОН ДЛЯ ВСЕХ АРАБСКИХ ТЕКСТОВ (откалибровано под Хутбат аль-хаджа) */
-  .arabic {
-    page-break-after: always !important;
-    break-after: page !important;
+    page-break-after: auto !important;
+    break-after: auto !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
 
     font-family: "Amiri", "Traditional Arabic", "Scheherazade New", serif !important;
-    font-size: 16pt !important;
-    line-height: 1.85 !important;
+    font-size: 15pt !important;
+    line-height: 1.8 !important;
     direction: rtl !important;
     text-align: right !important;
     background: #ffffff !important;
     border: none !important;
-    padding: 4mm 2mm !important;
-    margin: 0 !important;
+    padding: 2mm 0 !important;
+    margin: 2mm 0 !important;
   }
 
-  /* Переводы и памятки идут на следующей отдельной странице */
+  /* Переводы и памятки идут следом без пустых листов */
   .speech-box,
   .warn-box {
-    page-break-before: always !important;
-    break-before: page !important;
-    page-break-after: always !important;
-    break-after: page !important;
+    page-break-before: auto !important;
+    break-before: auto !important;
+    page-break-after: auto !important;
+    break-after: auto !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
 
-    font-size: 12pt !important;
-    line-height: 1.55 !important;
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
     background: #ffffff !important;
     border: none !important;
-    padding: 4mm 2mm !important;
-    margin: 0 !important;
+    padding: 2mm 0 !important;
+    margin: 2mm 0 !important;
   }
 }
