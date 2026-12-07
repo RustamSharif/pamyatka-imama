@@ -434,19 +434,23 @@ body.lang-tt span.lang-tt {
     margin: 0 !important;
   }
 
-  /* Скрываем все неактивные разделы (работает для всех 9 разделов) */
+  /* Принудительно скрываем все неактивные разделы и показываем только активный */
   .section-view:not(.active),
-  [id^="sec-"]:not(.active) {
+  div[id^="sec-"]:not(.active) {
     display: none !important;
   }
 
   .section-view.active,
-  [id^="sec-"].active {
+  div[id^="sec-"].active {
     display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: static !important;
     width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
   }
+
 
   /* Сохраняем фильтрацию выбранного языка при печати */
   body.lang-ru .lang-tt,
