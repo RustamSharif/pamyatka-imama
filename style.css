@@ -133,8 +133,9 @@ header {
   transform: scale(0.98);
 }
 
-.menu-card h2 {
-  font-size: 1.2em;
+.menu-card h2,
+.menu-card h4 {
+  font-size: 1.15em;
   color: var(--primary);
   margin-bottom: 4px;
 }
@@ -142,6 +143,37 @@ header {
 .menu-card p {
   font-size: 0.9em;
   color: var(--muted);
+}
+
+/* Узкая верхняя плашка «Сәдака догасы» */
+.menu-card.sadaka-banner {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 11px 18px;
+  min-height: auto;
+  border-left: 6px solid var(--primary);
+}
+
+.menu-card.sadaka-banner h4 {
+  margin: 0;
+  font-size: 1.15em;
+  line-height: 1.2;
+}
+
+.menu-card.sadaka-banner .ornament {
+  width: 54px;
+  height: 18px;
+  color: var(--primary);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.menu-card.sadaka-banner .ornament-right {
+  transform: scaleX(-1);
 }
 
 .badge {
@@ -196,10 +228,11 @@ header {
   margin-bottom: 16px;
 }
 
-.card h3 {
+.card h3,
+.card h4 {
   color: var(--primary);
   margin-bottom: 12px;
-  font-size: 1.15em;
+  font-size: 1.1em;
   border-bottom: 1px solid var(--border);
   padding-bottom: 6px;
 }
@@ -210,9 +243,9 @@ header {
   line-height: 2.1;
   direction: rtl;
   text-align: right;
-  background: #f4f8f4;
-  /* стандартный светло-зелёный фон, как в хутбе джума */
-  border-right: 4px solid #2e7d32;
+  background: var(--primary-light);
+  color: var(--text);
+  border-right: 4px solid var(--primary);
   padding: 16px 18px;
   border-radius: 8px;
   margin: 12px 0;
@@ -402,7 +435,6 @@ body.lang-tt span.lang-tt {
     margin: 12mm 14mm;
   }
 
-  /* Скрываем шапку, кнопки управления, меню и кнопку «Наверх» */
   header,
   .controls,
   .nav-bar,
@@ -415,13 +447,12 @@ body.lang-tt span.lang-tt {
     display: none !important;
   }
 
-  /* Базовые настройки страницы */
   html,
   body {
     background: #ffffff !important;
     color: #000000 !important;
-    font-size: 11pt !important;
-    line-height: 1.45 !important;
+    font-size: 13pt !important;
+    line-height: 1.5 !important;
     padding: 0 !important;
     margin: 0 !important;
     width: 100% !important;
@@ -434,7 +465,6 @@ body.lang-tt span.lang-tt {
     margin: 0 !important;
   }
 
-  /* Показываем при печати тот раздел, которому JS задал display: block, или у которого есть класс .active */
   .section-view {
     display: none !important;
   }
@@ -451,16 +481,14 @@ body.lang-tt span.lang-tt {
     overflow: visible !important;
   }
 
-  /* Сохраняем фильтрацию выбранного языка при печати */
   body.lang-ru .lang-tt,
   body.lang-tt .lang-ru {
     display: none !important;
   }
 
-  /* Заголовок самого раздела вверху первой страницы */
   .print-chapter-title {
     display: block !important;
-    font-size: 15pt !important;
+    font-size: 18pt !important;
     font-weight: bold !important;
     color: #1b5e20 !important;
     text-align: center !important;
@@ -471,7 +499,6 @@ body.lang-tt span.lang-tt {
     break-after: avoid !important;
   }
 
-  /* Карточки идут плотно друг за другом без пустых страниц */
   .card {
     background: #ffffff !important;
     border: none !important;
@@ -490,20 +517,19 @@ body.lang-tt span.lang-tt {
     border-bottom: none !important;
   }
 
-  /* Заголовок карточки не отрывается от текста под ним */
-  .card h3 {
+  .card h3,
+  .card h4 {
     page-break-before: auto !important;
     break-before: auto !important;
     page-break-after: avoid !important;
     break-after: avoid !important;
-    font-size: 12.5pt !important;
+    font-size: 15pt !important;
     color: #1b5e20 !important;
     margin: 0 0 2.5mm 0 !important;
     padding-bottom: 1.5mm !important;
     border-bottom: 1px solid #1b5e20 !important;
   }
 
-  /* Арабский текст не рвётся пополам, но не создаёт пустых листов */
   .arabic {
     page-break-before: auto !important;
     break-before: auto !important;
@@ -511,164 +537,3 @@ body.lang-tt span.lang-tt {
     break-after: auto !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
-
-    font-family: "Amiri", "Traditional Arabic", "Scheherazade New", serif !important;
-    font-size: 15pt !important;
-    line-height: 1.8 !important;
-    direction: rtl !important;
-    text-align: right !important;
-    background: #ffffff !important;
-    color: #000000 !important;
-    border: none !important;
-    padding: 2mm 0 !important;
-    margin: 2mm 0 !important;
-  }
-
-  /* Текстовые блоки, переводы и предупреждения */
-  .speech-box,
-  .warn-box {
-    page-break-before: auto !important;
-    break-before: auto !important;
-    page-break-after: auto !important;
-    break-after: auto !important;
-    page-break-inside: auto !important;
-    break-inside: auto !important;
-
-    font-size: 10.5pt !important;
-    line-height: 1.45 !important;
-    background: #ffffff !important;
-    color: #000000 !important;
-    border: none !important;
-    padding: 1.5mm 0 !important;
-    margin: 1.5mm 0 !important;
-  }
-
-  .lang-label {
-    display: block !important;
-    font-weight: bold !important;
-    color: #444444 !important;
-    margin-bottom: 1mm !important;
-  }
-
-  /* Списки и абзацы не разрываются посередине строки */
-  ul,
-  ol {
-    margin: 1.5mm 0 1.5mm 5mm !important;
-    padding: 0 !important;
-  }
-
-  li,
-  p {
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-    margin-bottom: 1.5mm !important;
-  }
-
-  /* Таблицы (для раздела Фараид) */
-  table {
-    width: 100% !important;
-    border-collapse: collapse !important;
-    margin: 2mm 0 !important;
-  }
-
-  th,
-  td {
-    border: 1px solid #999999 !important;
-    padding: 1.5mm 2mm !important;
-    font-size: 10pt !important;
-  }
-
-  tr {
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-  }
-
-  /* Увеличенный комфортный шрифт для печати */
-  html,
-  body {
-    font-size: 13pt !important;
-    line-height: 1.5 !important;
-  }
-
-  .print-chapter-title {
-    font-size: 18pt !important;
-  }
-
-  .card h3 {
-    font-size: 15pt !important;
-  }
-
-  .arabic {
-    font-size: 19pt !important;
-    line-height: 1.9 !important;
-  }
-
-  .speech-box,
-  .warn-box {
-    font-size: 13pt !important;
-    line-height: 1.5 !important;
-  }
-
-  th,
-  td {
-    font-size: 11.5pt !important;
-  }
-
-  .menu-card.sadaka-banner {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 10px 18px;
-    min-height: auto;
-    border-left: 4px solid #2e7d32;
-  }
-
-  .menu-card.sadaka-banner h3 {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.2;
-  }
-
-  .menu-card.sadaka-banner .ornament {
-    width: 54px;
-    height: 18px;
-    color: #2e7d32;
-    opacity: 0.8;
-    flex-shrink: 0;
-  }
-
-  .menu-card.sadaka-banner .ornament-right {
-    transform: scaleX(-1);
-  }
-
-  body.dark-theme .card,
-  body.dark .card,
-  [data-theme="dark"] .card,
-  body.dark-theme .menu-card,
-  body.dark .menu-card,
-  [data-theme="dark"] .menu-card {
-    background-color: #1e2421;
-    color: #e8f5e9;
-    border-color: #2e3b34;
-  }
-
-  body.dark-theme .speech-box,
-  body.dark .speech-box,
-  [data-theme="dark"] .speech-box,
-  body.dark-theme .arabic,
-  body.dark .arabic,
-  [data-theme="dark"] .arabic {
-    background-color: #161c19;
-    color: #f1f8f4;
-    border-color: #2e3b34;
-  }
-
-  body.dark-theme .menu-card.sadaka-banner .ornament,
-  body.dark .menu-card.sadaka-banner .ornament,
-  [data-theme="dark"] .menu-card.sadaka-banner .ornament {
-    color: #66bb6a;
-  }
-}

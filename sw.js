@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pamyatka-imama-v7.5.8';
+const CACHE_NAME = 'pamyatka-imama-v7.6.0';
 const ASSETS = [
   './',
   './index.html',
@@ -26,16 +26,21 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  // Игнорируем расширения браузера (chrome-extension://) и сторонние схемы
-  if (!event.request.url.startsWith('http')) return;
+  if (!event.request.url.startsWith('http') || event.request.method !== 'GET') return;
 
   event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        return response;
-      })
-      .catch(() => caches.match(event.request))
+    caches.match(event.request).then((cachedResponse) => {
+      const fetchPromise = fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return networkResponse;
+        })
+        .catch(() => cachedResponse);
+
+      return cachedResponse || fetchPromise;
+    })
   );
 });
