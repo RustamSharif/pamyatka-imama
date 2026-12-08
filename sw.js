@@ -1,11 +1,11 @@
-const CACHE_NAME = 'pamyatka-imama-v7.6.1';
+const CACHE_NAME = 'pamyatka-imama-v7.6.2';
 const ASSETS = [
-  './',
   './index.html',
-  './style.css',
+  './style.css?v=3',
   './app.js',
   './manifest.json'
 ];
+
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
