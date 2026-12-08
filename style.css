@@ -613,4 +613,33 @@ body.lang-tt span.lang-tt {
   td {
     font-size: 11.5pt !important;
   }
+
+  .menu-card.sadaka-banner {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 12px 20px;
+    min-height: auto;
+    border-left: 4px solid #1b5e20;
+  }
+
+  .menu-card.sadaka-banner h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .menu-card.sadaka-banner .ornament {
+    width: 56px;
+    height: 22px;
+    color: #2e7d32;
+    opacity: 0.75;
+    flex-shrink: 0;
+  }
+
+  .menu-card.sadaka-banner .ornament-right {
+    transform: scaleX(-1);
+  }
+
 }
